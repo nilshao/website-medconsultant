@@ -31,17 +31,12 @@
 
     body {
       margin: 0;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
       color: var(--ink);
       background:
         radial-gradient(circle at 8% 3%, rgba(199, 249, 204, 0.92), transparent 24%),
         radial-gradient(circle at 92% 9%, rgba(128, 237, 153, 0.30), transparent 25%),
         linear-gradient(180deg, #fffaf1 0%, #f4fff4 42%, #f7fbf8 100%);
-    }
-
-    body.lang-cn .en,
-    body:not(.lang-cn) .cn {
-      display: none;
     }
 
     a {
@@ -63,6 +58,7 @@
 
     .section {
       padding: 76px 0;
+      scroll-margin-top: 92px;
     }
 
     .section-head {
@@ -136,6 +132,7 @@
       transform: translateY(-2px);
     }
 
+    a:focus-visible,
     .btn:focus-visible,
     input:focus-visible,
     select:focus-visible,
@@ -166,8 +163,9 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(255, 250, 241, 0.78);
-      border-bottom: 1px solid rgba(34, 87, 122, 0.08);
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      background: rgba(34, 87, 122, 0.92);
+      border-bottom: 1px solid rgba(199, 249, 204, 0.22);
       backdrop-filter: blur(18px);
     }
 
@@ -183,9 +181,10 @@
       display: inline-flex;
       align-items: center;
       gap: 12px;
-      color: var(--blue);
+      color: #ffffff;
       font-size: 25px;
       font-weight: 900;
+      line-height: 1;
     }
 
     .brand-mark {
@@ -195,7 +194,7 @@
       flex: 0 0 38px;
       border-radius: 14px;
       background: linear-gradient(135deg, var(--blue), var(--teal) 48%, var(--green));
-      box-shadow: 0 12px 24px rgba(34, 87, 122, 0.18);
+      box-shadow: none;
     }
 
     .brand-mark::before,
@@ -224,9 +223,10 @@
       display: flex;
       align-items: center;
       gap: 18px;
-      color: var(--muted);
+      color: rgba(255, 255, 255, 0.86);
       font-size: 14px;
       font-weight: 720;
+      line-height: 1;
     }
 
     .nav-links a {
@@ -235,34 +235,22 @@
     }
 
     .nav-links a:hover {
-      color: var(--blue);
-      border-color: var(--green);
-    }
-
-    .lang-toggle {
-      min-height: 38px;
-      padding: 0 13px;
-      color: var(--blue);
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 820;
-    }
-
-    .lang-toggle:hover {
-      border-color: rgba(56, 163, 165, 0.44);
+      color: var(--soft);
+      border-color: var(--mint);
     }
 
     /* Hero */
     .hero {
       min-height: calc(100vh - 76px);
       display: grid;
-      grid-template-columns: minmax(0, 1.04fr) minmax(320px, 0.96fr);
-      gap: 48px;
+      grid-template-columns: minmax(0, 1.02fr) minmax(320px, 0.98fr);
+      gap: 42px;
       align-items: center;
       padding: 48px 0 72px;
+    }
+
+    .hero-copy {
+      min-width: 0;
     }
 
     .eyebrow {
@@ -299,36 +287,6 @@
       flex-wrap: wrap;
       gap: 12px;
       margin-top: 30px;
-    }
-
-    .trust-strip {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      max-width: 620px;
-      margin-top: 28px;
-    }
-
-    .trust-item {
-      min-height: 78px;
-      padding: 14px;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.64);
-    }
-
-    .trust-item strong {
-      display: block;
-      color: var(--blue);
-      font-size: 18px;
-    }
-
-    .trust-item span {
-      display: block;
-      margin-top: 4px;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.35;
     }
 
     .assistant-card {
@@ -371,6 +329,13 @@
       line-height: 1.12;
     }
 
+    .hub-note {
+      margin: 14px 4px 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
     .route-list {
       display: grid;
       gap: 12px;
@@ -386,6 +351,13 @@
       border: 1px solid var(--line);
       border-radius: 18px;
       background: rgba(255, 255, 255, 0.86);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .route-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 163, 165, 0.42);
+      box-shadow: 0 12px 28px rgba(34, 87, 122, 0.08);
     }
 
     .route-dot {
@@ -399,7 +371,7 @@
       font-weight: 900;
     }
 
-    .route-card:nth-child(2) .route-dot {
+    .route-card:first-child .route-dot {
       color: #ffffff;
       background: var(--teal);
     }
@@ -443,6 +415,7 @@
       border-radius: var(--radius);
       background: var(--surface);
       box-shadow: 0 14px 34px rgba(34, 87, 122, 0.07);
+      scroll-margin-top: 96px;
     }
 
     .service-card::after {
@@ -569,237 +542,6 @@
       line-height: 1.55;
     }
 
-    /* Inquiry */
-    .inquiry {
-      display: grid;
-      grid-template-columns: 0.92fr 1.08fr;
-      gap: 18px;
-      align-items: stretch;
-    }
-
-    .inquiry-copy,
-    .form-card {
-      padding: 30px;
-      border: 1px solid var(--line);
-      border-radius: 28px;
-      background: var(--surface);
-      box-shadow: var(--shadow);
-    }
-
-    .inquiry-copy {
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(244, 255, 244, 0.86)),
-        url("https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80");
-      background-position: center;
-      background-size: cover;
-    }
-
-    .note-list {
-      display: grid;
-      gap: 12px;
-      margin-top: 24px;
-    }
-
-    .note-list div {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      color: #365b6d;
-      line-height: 1.55;
-    }
-
-    .check {
-      flex: 0 0 24px;
-      width: 24px;
-      height: 24px;
-      display: grid;
-      place-items: center;
-      color: #ffffff;
-      background: var(--teal);
-      border-radius: 50%;
-      font-size: 13px;
-      font-weight: 900;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .field {
-      display: grid;
-      gap: 8px;
-    }
-
-    .field.full {
-      grid-column: 1 / -1;
-    }
-
-    label {
-      color: var(--blue);
-      font-size: 13px;
-      font-weight: 850;
-    }
-
-    input,
-    select,
-    textarea {
-      width: 100%;
-      min-height: 46px;
-      padding: 12px 13px;
-      color: var(--ink);
-      background: rgba(255, 255, 255, 0.82);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-    }
-
-    textarea {
-      min-height: 120px;
-      resize: vertical;
-    }
-
-    input:hover,
-    select:hover,
-    textarea:hover {
-      border-color: rgba(56, 163, 165, 0.38);
-    }
-
-    .upload-placeholder {
-      min-height: 54px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 13px 14px;
-      color: var(--muted);
-      background: rgba(199, 249, 204, 0.28);
-      border: 1px dashed rgba(34, 87, 122, 0.25);
-      border-radius: 14px;
-      font-size: 13px;
-    }
-
-    .form-card .btn {
-      width: 100%;
-      margin-top: 18px;
-    }
-
-    /* Resources */
-    .category-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-
-    .category-row span {
-      padding: 8px 11px;
-      color: #365b6d;
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 760;
-    }
-
-    .blog-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .blog-card {
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: rgba(255, 255, 255, 0.78);
-      box-shadow: 0 12px 30px rgba(34, 87, 122, 0.06);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .blog-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 18px 36px rgba(34, 87, 122, 0.10);
-    }
-
-    .blog-img {
-      height: 150px;
-      background-position: center;
-      background-size: cover;
-    }
-
-    .blog-card:nth-child(1) .blog-img {
-      background-image: linear-gradient(135deg, rgba(34,87,122,0.12), rgba(87,204,153,0.16)), url("https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&w=900&q=80");
-    }
-
-    .blog-card:nth-child(2) .blog-img {
-      background-image: linear-gradient(135deg, rgba(34,87,122,0.12), rgba(87,204,153,0.16)), url("https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=900&q=80");
-    }
-
-    .blog-card:nth-child(3) .blog-img {
-      background-image: linear-gradient(135deg, rgba(34,87,122,0.12), rgba(87,204,153,0.16)), url("https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=80");
-    }
-
-    .blog-body {
-      padding: 20px;
-    }
-
-    .blog-body small {
-      color: var(--teal);
-      font-weight: 900;
-    }
-
-    .blog-body h3 {
-      margin: 10px 0 8px;
-      font-size: 19px;
-      line-height: 1.28;
-    }
-
-    .blog-body p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.65;
-    }
-
-    /* About */
-    .about-band {
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 18px;
-      align-items: stretch;
-      padding: 28px;
-      border: 1px solid var(--line);
-      border-radius: 30px;
-      background: linear-gradient(135deg, rgba(255,255,255,0.78), rgba(199,249,204,0.34));
-      box-shadow: var(--shadow);
-    }
-
-    .about-points {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .about-point {
-      padding: 16px;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.70);
-    }
-
-    .about-point strong {
-      display: block;
-      color: var(--blue);
-      margin-bottom: 6px;
-    }
-
-    .about-point span {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.55;
-    }
-
     /* Footer */
     .footer {
       margin-top: 42px;
@@ -846,9 +588,7 @@
         padding-bottom: 4px;
       }
 
-      .hero,
-      .inquiry,
-      .about-band {
+      .hero {
         grid-template-columns: 1fr;
       }
 
@@ -863,7 +603,6 @@
 
       .service-grid,
       .flow-grid,
-      .blog-grid,
       .footer-grid {
         grid-template-columns: 1fr;
       }
@@ -894,18 +633,12 @@
         font-size: 17px;
       }
 
-      .trust-strip,
-      .feature-list,
-      .form-grid,
-      .about-points {
+      .feature-list {
         grid-template-columns: 1fr;
       }
 
       .service-card,
-      .flow-card,
-      .inquiry-copy,
-      .form-card,
-      .about-band {
+      .flow-card {
         padding: 22px;
       }
 
@@ -922,88 +655,61 @@
 <body>
   <header class="site-header">
     <div class="page nav">
-      <a class="brand" href="#home" aria-label="brücke home">
+      <a class="brand" href="index.html#home" aria-label="brücke home">
         <span class="brand-mark" aria-hidden="true"></span>
         <span>brücke</span>
       </a>
 
       <!-- Navigation -->
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#home">Home</a>
-        <a href="#services">Services</a>
-        <a href="#flow">How it works</a>
-        <a href="#resources">Resources / Blog</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+        <a href="index.html#home">Home</a>
+        <a href="companies.html">For Companies</a>
+        <a href="patients.html">For Patients</a>
+        <a href="resources.html">Resources &amp; Blog</a>
+        <a href="contact.html">Contact Us</a>
       </nav>
-
-      <button class="lang-toggle" type="button" aria-label="Switch language">EN | 中文</button>
     </div>
   </header>
 
   <main id="home" class="page">
     <!-- Hero -->
     <section class="hero">
-      <div>
+      <div class="hero-copy">
         <div class="eyebrow">
           <span class="pulse" aria-hidden="true"></span>
-          <span class="en">China healthcare access platform</span>
-          <span class="cn">中国医疗资源连接平台</span>
+          <span>Brand home for China healthcare access</span>
         </div>
-        <h1>
-          <span class="en">One clear route into healthcare in China.</span>
-          <span class="cn">一条更清晰的中国医疗连接路径。</span>
-        </h1>
+        <h1>A bridge into China healthcare.</h1>
         <p class="lead">
-          <span class="en">Brücke helps international patients access trusted care in China, and supports medical device companies with registration and market entry consulting.</span>
-          <span class="cn">brücke 帮助国际患者对接中国医疗资源，也为医疗器械企业提供注册路径、资料准备和市场进入咨询支持。</span>
+          Brücke is a modern healthcare access platform connecting international patients, medical device companies and China-based clinical or regulatory resources through structured communication.
         </p>
 
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#contact">
-            <span class="en">Start an inquiry</span>
-            <span class="cn">提交咨询</span>
-          </a>
-          <a class="btn btn-soft" href="#services">
-            <span class="en">Explore services</span>
-            <span class="cn">查看服务</span>
-          </a>
-          <a class="btn btn-soft" href="#patients">
-            <span class="en">For Patients</span>
-            <span class="cn">患者服务</span>
-          </a>
-          <a class="btn btn-soft" href="#companies">
-            <span class="en">For Companies</span>
-            <span class="cn">企业服务</span>
-          </a>
+          <a class="btn btn-primary" href="contact.html">Start an inquiry</a>
         </div>
 
-        <div class="trust-strip" aria-label="Service highlights">
-          <div class="trust-item"><strong>2</strong><span>service routes for patients and companies</span></div>
-          <div class="trust-item"><strong>CN</strong><span>China healthcare and registration focus</span></div>
-          <div class="trust-item"><strong>EN / 中文</strong><span>bilingual communication support</span></div>
-        </div>
       </div>
 
-      <aside class="assistant-card" aria-label="Smart inquiry assistant preview">
+      <aside class="assistant-card" aria-label="Business landing page entry points">
         <div class="assistant-top">
-          <small>Smart inquiry assistant</small>
-          <h2>Tell us what you need. We organize the next step.</h2>
+          <small>Two independent landing pages</small>
+          <h2>Start with the pathway that fits your need.</h2>
         </div>
+        <p class="hub-note">Whether you are preparing a product registration route or planning medical care in China, we help organize the next step with clarity and professionalism.</p>
         <div class="route-list">
-          <a class="route-card" id="patients" href="#contact">
-            <span class="route-dot">P</span>
+          <a class="route-card" href="companies.html">
+            <span class="route-dot">C</span>
             <span>
-              <h3>International Patient Service</h3>
-              <p>Hospital matching, records translation, appointment and visit coordination.</p>
+              <h3>For Companies</h3>
+              <p>Medical device registration consulting, pathway review and dossier support.</p>
             </span>
             <span class="route-arrow">›</span>
           </a>
-          <a class="route-card" id="companies" href="#contact">
-            <span class="route-dot">C</span>
+          <a class="route-card" href="patients.html">
+            <span class="route-dot">P</span>
             <span>
-              <h3>Medical Device Registration Consulting</h3>
-              <p>Classification, pathway review, testing support and submission preparation.</p>
+              <h3>For Patients</h3>
+              <p>Hospital matching, medical record translation and visit coordination in China.</p>
             </span>
             <span class="route-arrow">›</span>
           </a>
@@ -1022,7 +728,7 @@
       </div>
 
       <div class="service-grid">
-        <article class="service-card">
+        <article class="service-card" id="companies">
           <span class="tag blue">For Companies</span>
           <h3>Medical Device Registration Consulting</h3>
           <p>We support medical device teams with a structured review of China registration routes, documentation needs, testing coordination and practical submission planning.</p>
@@ -1038,7 +744,7 @@
           </ul>
         </article>
 
-        <article class="service-card">
+        <article class="service-card" id="patients">
           <span class="tag">For Patients</span>
           <h3>International Patient Services in China</h3>
           <p>We help patients and families organize medical information, communicate clearly and coordinate a practical route for hospital visits or remote consultation in China.</p>
@@ -1093,125 +799,6 @@
       </div>
     </section>
 
-    <!-- Inquiry / Contact -->
-    <section id="contact" class="section inquiry">
-      <div class="inquiry-copy">
-        <p class="kicker">Inquiry / Contact</p>
-        <h2>Start with a short message.</h2>
-        <p class="sub">You do not need to know the full China healthcare or registration process before reaching out. Send what you have, and we will help organize the next practical step.</p>
-        <div class="note-list">
-          <div><span class="check">✓</span><span>Use one form for registration consulting, patient service or partnership questions.</span></div>
-          <div><span class="check">✓</span><span>Share product documents, medical records or background materials later if needed.</span></div>
-          <div><span class="check">✓</span><span>Bilingual communication can be arranged in English and Chinese.</span></div>
-        </div>
-      </div>
-
-      <form class="form-card" aria-label="Inquiry form">
-        <div class="form-grid">
-          <div class="field">
-            <label for="type">Inquiry type</label>
-            <select id="type" name="type">
-              <option>Medical device registration consulting</option>
-              <option>International patient service</option>
-              <option>Partnership / other</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="language">Preferred language</label>
-            <select id="language" name="language">
-              <option>English</option>
-              <option>中文</option>
-              <option>Both</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="name">Name</label>
-            <input id="name" name="name" type="text" placeholder="Your name" />
-          </div>
-          <div class="field">
-            <label for="company">Company / Patient family</label>
-            <input id="company" name="company" type="text" placeholder="Company, team, or family contact" />
-          </div>
-          <div class="field">
-            <label for="contact-method">Email / WhatsApp / WeChat</label>
-            <input id="contact-method" name="contact-method" type="text" placeholder="How should we contact you?" />
-          </div>
-          <div class="field">
-            <label>Optional document</label>
-            <div class="upload-placeholder"><span>Upload placeholder</span><span>PDF / images / files</span></div>
-          </div>
-          <div class="field full">
-            <label for="question">Main question</label>
-            <textarea id="question" name="question" placeholder="Briefly describe your product, medical need, target timeline, or current difficulty."></textarea>
-          </div>
-        </div>
-        <button class="btn btn-primary" type="button">Submit inquiry</button>
-      </form>
-    </section>
-
-    <!-- Resources / Blog -->
-    <section id="resources" class="section">
-      <div class="section-head">
-        <div>
-          <p class="kicker">Resources / Blog</p>
-          <h2>Guides, notes and service experience.</h2>
-          <p class="sub">A calm content area for practical articles, project notes and China healthcare access guidance.</p>
-        </div>
-        <a class="btn btn-soft" href="#contact">Ask a question</a>
-      </div>
-
-      <div class="category-row" aria-label="Blog categories">
-        <span>Device Registration</span>
-        <span>Patient Service</span>
-        <span>Project Experience</span>
-        <span>China Healthcare Guide</span>
-        <span>Regulatory Notes</span>
-      </div>
-
-      <div class="blog-grid">
-        <article class="blog-card">
-          <div class="blog-img" aria-hidden="true"></div>
-          <div class="blog-body">
-            <small>Device Registration</small>
-            <h3>China medical device registration: a simple starting map</h3>
-            <p>For overseas teams who need an early view of classification, testing and submission planning.</p>
-          </div>
-        </article>
-        <article class="blog-card">
-          <div class="blog-img" aria-hidden="true"></div>
-          <div class="blog-body">
-            <small>Patient Service</small>
-            <h3>How international patients can prepare medical records before coming to China</h3>
-            <p>A practical checklist for patients and families before appointment or consultation coordination.</p>
-          </div>
-        </article>
-        <article class="blog-card">
-          <div class="blog-img" aria-hidden="true"></div>
-          <div class="blog-body">
-            <small>Project Experience</small>
-            <h3>From scattered files to a clear registration plan</h3>
-            <p>How structured document review can help teams identify gaps before formal submission.</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- About / Team -->
-    <section id="about" class="section">
-      <div class="about-band">
-        <div>
-          <p class="kicker">About brücke</p>
-          <h2>Built around structured communication.</h2>
-          <p class="sub">brücke means bridge. The brand is designed for cross-border healthcare situations where people need clear information, careful coordination and a human guide through unfamiliar systems.</p>
-        </div>
-        <div class="about-points">
-          <div class="about-point"><strong>Regulatory consulting</strong><span>Pathway review and registration planning for device teams.</span></div>
-          <div class="about-point"><strong>Clinical coordination</strong><span>Hospital, doctor and appointment coordination for international cases.</span></div>
-          <div class="about-point"><strong>International patient support</strong><span>Records organization, translation and family communication support.</span></div>
-          <div class="about-point"><strong>China healthcare access experience</strong><span>Practical support for teams and families working across language and system boundaries.</span></div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- Footer -->
@@ -1226,13 +813,13 @@
       </div>
       <div>
         <h4>Services</h4>
-        <a href="#companies">Medical device consulting</a>
-        <a href="#patients">International patient services</a>
+        <a href="companies.html">Medical device consulting</a>
+        <a href="patients.html">International patient services</a>
       </div>
       <div>
         <h4>Contact</h4>
         <span>hello@example.com</span>
-        <span>EN | 中文</span>
+        <span>English communication</span>
       </div>
       <div>
         <h4>Legal</h4>
@@ -1241,14 +828,5 @@
       </div>
     </div>
   </footer>
-
-  <script>
-    const languageButton = document.querySelector(".lang-toggle");
-
-    languageButton.addEventListener("click", () => {
-      document.body.classList.toggle("lang-cn");
-      document.documentElement.lang = document.body.classList.contains("lang-cn") ? "zh-CN" : "en";
-    });
-  </script>
 </body>
 </html>

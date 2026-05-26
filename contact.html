@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | brücke</title>
+  <style>
+    :root {
+      --ink: #173247;
+      --muted: #607484;
+      --blue: #22577a;
+      --teal: #38a3a5;
+      --green: #57cc99;
+      --mint: #80ed99;
+      --soft: #c7f9cc;
+      --warm: #fffaf1;
+      --surface: rgba(255, 255, 255, 0.82);
+      --line: rgba(34, 87, 122, 0.14);
+      --shadow: 0 18px 44px rgba(34, 87, 122, 0.10);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 3%, rgba(199, 249, 204, 0.92), transparent 24%),
+        radial-gradient(circle at 92% 9%, rgba(128, 237, 153, 0.30), transparent 25%),
+        linear-gradient(180deg, #fffaf1 0%, #f4fff4 42%, #f7fbf8 100%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    .page {
+      width: min(1160px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 76px 0;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      overflow-wrap: anywhere;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 20px 0 22px;
+      color: var(--blue);
+      font-size: clamp(44px, 7vw, 82px);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin: 0;
+      color: var(--blue);
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .sub {
+      max-width: 640px;
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    .kicker {
+      margin: 0 0 10px;
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 20px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 820;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    a:focus-visible,
+    .btn:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid rgba(128, 237, 153, 0.55);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--blue), var(--teal) 52%, var(--green));
+      box-shadow: 0 16px 34px rgba(34, 87, 122, 0.20);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      background: rgba(34, 87, 122, 0.92);
+      border-bottom: 1px solid rgba(199, 249, 204, 0.22);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: #ffffff;
+      font-size: 25px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .brand-mark {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--blue), var(--teal) 48%, var(--green));
+      box-shadow: none;
+    }
+
+    .brand-mark::before,
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      border: 2px solid #ffffff;
+      border-bottom: 0;
+      border-radius: 999px 999px 0 0;
+    }
+
+    .brand-mark::before {
+      top: 13px;
+      height: 11px;
+    }
+
+    .brand-mark::after {
+      top: 18px;
+      height: 7px;
+      opacity: 0.72;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 14px;
+      font-weight: 720;
+      line-height: 1;
+    }
+
+    .nav-links a {
+      padding: 9px 2px;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links a:hover {
+      color: var(--soft);
+      border-color: var(--mint);
+    }
+
+    .contact-hero {
+      padding: 58px 0 32px;
+    }
+
+    .inquiry {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 18px;
+      align-items: stretch;
+      padding-top: 28px;
+    }
+
+    .inquiry-copy,
+    .form-card {
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .inquiry-copy {
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(244, 255, 244, 0.86)),
+        url("https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80");
+      background-position: center;
+      background-size: cover;
+    }
+
+    .note-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .note-list div {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      color: #365b6d;
+      line-height: 1.55;
+    }
+
+    .check {
+      flex: 0 0 24px;
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      background: var(--teal);
+      border-radius: 50%;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 850;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 12px 13px;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    input:hover,
+    select:hover,
+    textarea:hover {
+      border-color: rgba(56, 163, 165, 0.38);
+    }
+
+    .upload-placeholder {
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      color: var(--muted);
+      background: rgba(199, 249, 204, 0.28);
+      border: 1px dashed rgba(34, 87, 122, 0.25);
+      border-radius: 14px;
+      font-size: 13px;
+    }
+
+    .form-card .btn {
+      width: 100%;
+      margin-top: 18px;
+    }
+
+    .footer {
+      padding: 42px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.46);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .footer h4 {
+      margin: 0 0 12px;
+      color: var(--blue);
+      font-size: 14px;
+    }
+
+    .footer a,
+    .footer span {
+      display: block;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .nav {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        padding: 14px 0;
+      }
+
+      .nav-links {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+
+      .inquiry,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        width: min(100% - 24px, 1160px);
+      }
+
+      .section {
+        padding: 54px 0;
+      }
+
+      h1 {
+        font-size: clamp(40px, 13vw, 58px);
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .inquiry-copy,
+      .form-card {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="page nav">
+      <a class="brand" href="index.html#home" aria-label="brücke home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>brücke</span>
+      </a>
+
+      <!-- Navigation -->
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html#home">Home</a>
+        <a href="companies.html">For Companies</a>
+        <a href="patients.html">For Patients</a>
+        <a href="resources.html">Resources &amp; Blog</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- Contact Hero -->
+    <section class="contact-hero">
+      <p class="kicker">Contact Us</p>
+      <h1>Start with a short message.</h1>
+      <p class="sub">You do not need to know the full China healthcare or registration process before reaching out. Send what you have, and we will help organize the next practical step.</p>
+    </section>
+
+    <!-- Inquiry / Contact -->
+    <section class="section inquiry">
+      <div class="inquiry-copy">
+        <p class="kicker">Inquiry / Contact</p>
+        <h2>One form for both service routes.</h2>
+        <p class="sub">Use this page for registration consulting, patient service or partnership questions.</p>
+        <div class="note-list">
+          <div><span class="check">✓</span><span>Use one form for registration consulting, patient service or partnership questions.</span></div>
+          <div><span class="check">✓</span><span>Share product documents, medical records or background materials later if needed.</span></div>
+          <div><span class="check">✓</span><span>Bilingual communication can be arranged in English and Chinese.</span></div>
+        </div>
+      </div>
+
+      <form class="form-card" aria-label="Inquiry form">
+        <div class="form-grid">
+          <div class="field">
+            <label for="type">Inquiry type</label>
+            <select id="type" name="type">
+              <option>Medical device registration consulting</option>
+              <option>International patient service</option>
+              <option>Partnership / other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="language">Preferred language</label>
+            <select id="language" name="language">
+              <option>English</option>
+              <option>Chinese</option>
+              <option>Both</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Your name" />
+          </div>
+          <div class="field">
+            <label for="company">Company / Patient family</label>
+            <input id="company" name="company" type="text" placeholder="Company, team, or family contact" />
+          </div>
+          <div class="field">
+            <label for="contact-method">Email / WhatsApp / WeChat</label>
+            <input id="contact-method" name="contact-method" type="text" placeholder="How should we contact you?" />
+          </div>
+          <div class="field">
+            <label>Optional document</label>
+            <div class="upload-placeholder"><span>Upload placeholder</span><span>PDF / images / files</span></div>
+          </div>
+          <div class="field full">
+            <label for="question">Main question</label>
+            <textarea id="question" name="question" placeholder="Briefly describe your product, medical need, target timeline, or current difficulty."></textarea>
+          </div>
+        </div>
+        <button class="btn btn-primary" type="button">Submit inquiry</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="page footer-grid">
+      <div>
+        <a class="brand" href="index.html#home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>brücke</span>
+        </a>
+        <p>Healthcare access in China. Bridging healthcare, connecting hope.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <a href="companies.html">Medical device consulting</a>
+        <a href="patients.html">International patient services</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <span>hello@example.com</span>
+        <span>English communication</span>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="#">Privacy placeholder</a>
+        <a href="#">Legal placeholder</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

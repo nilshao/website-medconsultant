@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resources & Blog | brücke</title>
+  <style>
+    :root {
+      --ink: #173247;
+      --muted: #607484;
+      --blue: #22577a;
+      --teal: #38a3a5;
+      --green: #57cc99;
+      --mint: #80ed99;
+      --soft: #c7f9cc;
+      --warm: #fffaf1;
+      --surface: rgba(255, 255, 255, 0.82);
+      --line: rgba(34, 87, 122, 0.14);
+      --shadow: 0 18px 44px rgba(34, 87, 122, 0.10);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 3%, rgba(199, 249, 204, 0.92), transparent 24%),
+        radial-gradient(circle at 92% 9%, rgba(128, 237, 153, 0.30), transparent 25%),
+        linear-gradient(180deg, #fffaf1 0%, #f4fff4 42%, #f7fbf8 100%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      width: min(1160px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 76px 0;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      overflow-wrap: anywhere;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 20px 0 22px;
+      color: var(--blue);
+      font-size: clamp(44px, 7vw, 82px);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin: 0;
+      color: var(--blue);
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      color: var(--blue);
+      letter-spacing: 0;
+    }
+
+    .sub {
+      max-width: 640px;
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    .kicker {
+      margin: 0 0 10px;
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      background: rgba(34, 87, 122, 0.92);
+      border-bottom: 1px solid rgba(199, 249, 204, 0.22);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: #ffffff;
+      font-size: 25px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .brand-mark {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--blue), var(--teal) 48%, var(--green));
+      box-shadow: none;
+    }
+
+    .brand-mark::before,
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      border: 2px solid #ffffff;
+      border-bottom: 0;
+      border-radius: 999px 999px 0 0;
+    }
+
+    .brand-mark::before {
+      top: 13px;
+      height: 11px;
+    }
+
+    .brand-mark::after {
+      top: 18px;
+      height: 7px;
+      opacity: 0.72;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 14px;
+      font-weight: 720;
+      line-height: 1;
+    }
+
+    .nav-links a {
+      padding: 9px 2px;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links a:hover {
+      color: var(--soft);
+      border-color: var(--mint);
+    }
+
+    .resource-hero {
+      padding: 58px 0 20px;
+    }
+
+    .category-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .category-row span {
+      padding: 8px 11px;
+      color: #365b6d;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 760;
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .blog-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.78);
+      box-shadow: 0 12px 30px rgba(34, 87, 122, 0.06);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px rgba(34, 87, 122, 0.10);
+    }
+
+    .blog-img {
+      min-height: 178px;
+      background: linear-gradient(135deg, rgba(34, 87, 122, 0.12), rgba(87, 204, 153, 0.25));
+      background-position: center;
+      background-size: cover;
+    }
+
+    .blog-card:nth-child(1) .blog-img {
+      background-image: linear-gradient(135deg, rgba(34, 87, 122, 0.28), rgba(87, 204, 153, 0.22)), url("https://images.unsplash.com/photo-1576671081837-49000212a370?auto=format&fit=crop&w=900&q=80");
+    }
+
+    .blog-card:nth-child(2) .blog-img {
+      background-image: linear-gradient(135deg, rgba(34, 87, 122, 0.24), rgba(199, 249, 204, 0.36)), url("https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80");
+    }
+
+    .blog-card:nth-child(3) .blog-img {
+      background-image: linear-gradient(135deg, rgba(34, 87, 122, 0.24), rgba(56, 163, 165, 0.20)), url("https://images.unsplash.com/photo-1581093458791-9d42cc69f3b5?auto=format&fit=crop&w=900&q=80");
+    }
+
+    .blog-body {
+      padding: 20px;
+    }
+
+    .blog-body small {
+      color: var(--teal);
+      font-weight: 900;
+    }
+
+    .blog-body h3 {
+      margin: 10px 0 8px;
+      font-size: 19px;
+      line-height: 1.28;
+    }
+
+    .blog-body p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .footer {
+      margin-top: 42px;
+      padding: 38px 0 52px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.1fr repeat(3, minmax(0, 0.7fr));
+      gap: 24px;
+    }
+
+    .footer p {
+      margin: 12px 0 0;
+      line-height: 1.7;
+    }
+
+    .footer h4 {
+      margin: 0 0 12px;
+      color: var(--blue);
+      font-size: 14px;
+    }
+
+    .footer a,
+    .footer span {
+      display: block;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .nav {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        padding: 14px 0;
+      }
+
+      .nav-links {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+
+      .blog-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        width: min(100% - 24px, 1160px);
+      }
+
+      .section {
+        padding: 54px 0;
+      }
+
+      h1 {
+        font-size: clamp(40px, 13vw, 58px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="page nav">
+      <a class="brand" href="index.html#home" aria-label="brücke home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>brücke</span>
+      </a>
+
+      <!-- Navigation -->
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html#home">Home</a>
+        <a href="companies.html">For Companies</a>
+        <a href="patients.html">For Patients</a>
+        <a href="resources.html">Resources &amp; Blog</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- Resources Hero -->
+    <section class="resource-hero">
+      <p class="kicker">Resources &amp; Blog</p>
+      <h1>Guides, notes and service experience.</h1>
+      <p class="sub">A calm content area for practical articles, project notes and China healthcare access guidance.</p>
+    </section>
+
+    <!-- Resources & Blog -->
+    <section class="section">
+      <div class="category-row" aria-label="Blog categories">
+        <span>Device Registration</span>
+        <span>Patient Service</span>
+        <span>Project Experience</span>
+        <span>China Healthcare Guide</span>
+        <span>Regulatory Notes</span>
+      </div>
+
+      <div class="blog-grid">
+        <article class="blog-card">
+          <div class="blog-img" aria-hidden="true"></div>
+          <div class="blog-body">
+            <small>Device Registration</small>
+            <h3>China medical device registration: a simple starting map</h3>
+            <p>For overseas teams who need an early view of classification, testing and submission planning.</p>
+          </div>
+        </article>
+        <article class="blog-card">
+          <div class="blog-img" aria-hidden="true"></div>
+          <div class="blog-body">
+            <small>Patient Service</small>
+            <h3>How international patients can prepare medical records before coming to China</h3>
+            <p>A practical checklist for patients and families before appointment or consultation coordination.</p>
+          </div>
+        </article>
+        <article class="blog-card">
+          <div class="blog-img" aria-hidden="true"></div>
+          <div class="blog-body">
+            <small>Project Experience</small>
+            <h3>From scattered files to a clear registration plan</h3>
+            <p>How structured document review can help teams identify gaps before formal submission.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="page footer-grid">
+      <div>
+        <a class="brand" href="index.html#home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>brücke</span>
+        </a>
+        <p>Healthcare access in China. Bridging healthcare, connecting hope.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <a href="companies.html">Medical device consulting</a>
+        <a href="patients.html">International patient services</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <span>hello@example.com</span>
+        <span>English communication</span>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="#">Privacy placeholder</a>
+        <a href="#">Legal placeholder</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

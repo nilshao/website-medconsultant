@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Companies | brücke</title>
+  <style>
+    :root {
+      --ink: #173247;
+      --muted: #607484;
+      --blue: #22577a;
+      --teal: #38a3a5;
+      --green: #57cc99;
+      --mint: #80ed99;
+      --soft: #c7f9cc;
+      --warm: #fffaf1;
+      --surface: rgba(255, 255, 255, 0.82);
+      --surface-solid: #ffffff;
+      --line: rgba(34, 87, 122, 0.14);
+      --shadow: 0 18px 44px rgba(34, 87, 122, 0.10);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      font-weight: 400;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 3%, rgba(199, 249, 204, 0.82), transparent 24%),
+        radial-gradient(circle at 92% 9%, rgba(128, 237, 153, 0.28), transparent 25%),
+        linear-gradient(180deg, #fffaf1 0%, #f4fff4 42%, #f7fbf8 100%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .page {
+      width: min(1160px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 82px 0;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      overflow-wrap: anywhere;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 18px 0 0;
+      color: var(--blue);
+      font-size: clamp(40px, 6vw, 72px);
+      font-weight: 680;
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin: 0;
+      color: var(--blue);
+      font-size: clamp(30px, 4.4vw, 56px);
+      font-weight: 650;
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 0;
+      color: var(--blue);
+      font-weight: 650;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    .kicker {
+      margin: 0 0 12px;
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 720;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .lead {
+      max-width: 720px;
+      margin-top: 22px;
+      color: #415d6d;
+      font-size: 18px;
+      line-height: 1.82;
+    }
+
+    .sub {
+      max-width: 720px;
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.82;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 20px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 650;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    a:focus-visible,
+    .btn:focus-visible {
+      outline: 3px solid rgba(128, 237, 153, 0.55);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--blue), var(--teal) 52%, var(--green));
+      box-shadow: 0 16px 34px rgba(34, 87, 122, 0.20);
+    }
+
+    .slogan .btn-primary {
+      color: var(--blue);
+      background: #ffffff;
+      border-color: rgba(255, 255, 255, 0.82);
+      box-shadow: 0 16px 32px rgba(15, 55, 78, 0.20);
+    }
+
+    .slogan .btn-soft {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.42);
+    }
+
+    .btn-soft {
+      color: var(--blue);
+      background: rgba(255, 255, 255, 0.76);
+      border-color: var(--line);
+    }
+
+    .btn-soft:hover {
+      border-color: rgba(56, 163, 165, 0.42);
+      box-shadow: 0 12px 28px rgba(34, 87, 122, 0.08);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      background: rgba(34, 87, 122, 0.92);
+      border-bottom: 1px solid rgba(199, 249, 204, 0.22);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: #ffffff;
+      font-size: 25px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .brand-mark {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--blue), var(--teal) 48%, var(--green));
+      box-shadow: none;
+    }
+
+    .brand-mark::before,
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      border: 2px solid #ffffff;
+      border-bottom: 0;
+      border-radius: 999px 999px 0 0;
+    }
+
+    .brand-mark::before {
+      top: 13px;
+      height: 11px;
+    }
+
+    .brand-mark::after {
+      top: 18px;
+      height: 7px;
+      opacity: 0.72;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 14px;
+      font-weight: 720;
+      line-height: 1;
+    }
+
+    .nav-links a {
+      padding: 9px 2px;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links a:hover {
+      color: var(--soft);
+      border-color: var(--mint);
+    }
+
+    /* Slogan */
+    .slogan {
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      padding: 56px 0 68px;
+      color: #ffffff;
+      background:
+        linear-gradient(135deg, rgba(34, 87, 122, 0.96), rgba(56, 163, 165, 0.90) 58%, rgba(87, 204, 153, 0.82));
+    }
+
+    .slogan-inner {
+      max-width: 980px;
+    }
+
+    .slogan h1 {
+      color: #ffffff;
+    }
+
+    .slogan .lead {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 12px;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--soft);
+      box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.16);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 34px;
+    }
+
+    /* Bands */
+    .band {
+      border-top: 1px solid var(--line);
+    }
+
+    .band-soft {
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .band-deep {
+      color: #ffffff;
+      background:
+        linear-gradient(135deg, rgba(34, 87, 122, 0.96), rgba(56, 163, 165, 0.90) 58%, rgba(87, 204, 153, 0.82));
+    }
+
+    .band-deep h2,
+    .band-deep h3,
+    .band-deep .kicker {
+      color: #ffffff;
+    }
+
+    .band-deep .sub,
+    .band-deep p,
+    .band-deep li {
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .text-block {
+      max-width: 760px;
+    }
+
+    .capability-list {
+      display: grid;
+      border-top: 1px solid var(--line);
+    }
+
+    .capability-row {
+      display: grid;
+      grid-template-columns: minmax(210px, 0.38fr) minmax(0, 1fr);
+      gap: 24px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .capability-row h3 {
+      font-size: 21px;
+      font-weight: 650;
+    }
+
+    .capability-row p {
+      color: var(--muted);
+      line-height: 1.82;
+    }
+
+    .process {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1px;
+      margin-top: 34px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    .step {
+      min-height: 260px;
+      padding: 24px;
+      background: rgba(255, 255, 255, 0.10);
+    }
+
+    .step span {
+      display: block;
+      margin-bottom: 72px;
+      font-size: 13px;
+      font-weight: 720;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .step h3 {
+      margin-bottom: 10px;
+      font-size: 20px;
+      font-weight: 650;
+    }
+
+    .step p {
+      font-size: 14px;
+      line-height: 1.72;
+    }
+
+    .advantage-grid,
+    .prep-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 34px;
+    }
+
+    .advantage,
+    .prep-card,
+    .note-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: 0 14px 34px rgba(34, 87, 122, 0.07);
+    }
+
+    .advantage,
+    .prep-card {
+      padding: 24px;
+    }
+
+    .advantage h3,
+    .prep-card h3 {
+      margin-bottom: 10px;
+      font-size: 21px;
+      font-weight: 650;
+    }
+
+    .advantage p,
+    .prep-card p,
+    .prep-card li,
+    .note-card p {
+      color: var(--muted);
+      line-height: 1.78;
+    }
+
+    .prep-card ul {
+      margin: 14px 0 0;
+      padding-left: 19px;
+    }
+
+    .note-card {
+      margin-top: 34px;
+      padding: 24px;
+      background: rgba(199, 249, 204, 0.36);
+    }
+
+    .cta-band {
+      padding: 72px 0;
+      border-top: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.54);
+    }
+
+    .cta-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 28px;
+      align-items: center;
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.78);
+      box-shadow: var(--shadow);
+    }
+
+    .cta-panel h2 {
+      font-size: clamp(28px, 3.2vw, 42px);
+    }
+
+    .footer {
+      padding: 42px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.46);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .footer h4 {
+      margin: 0 0 12px;
+      color: var(--blue);
+      font-size: 14px;
+    }
+
+    .footer a,
+    .footer span {
+      display: block;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .nav {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        padding: 14px 0;
+      }
+
+      .nav-links {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+
+      .slogan {
+        min-height: auto;
+        padding: 44px 0 58px;
+      }
+
+      .process,
+      .advantage-grid,
+      .prep-grid,
+      .cta-panel,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .step {
+        min-height: auto;
+      }
+
+      .step span {
+        margin-bottom: 36px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        width: min(100% - 24px, 1160px);
+      }
+
+      .section {
+        padding: 58px 0;
+      }
+
+      h1 {
+        font-size: clamp(38px, 12vw, 56px);
+      }
+
+      .lead {
+        font-size: 17px;
+      }
+
+      .capability-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 24px 0;
+      }
+
+      .advantage,
+      .prep-card,
+      .note-card,
+      .cta-panel {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="page nav">
+      <a class="brand" href="index.html#home" aria-label="brücke home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>brücke</span>
+      </a>
+
+      <!-- Navigation -->
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html#home">Home</a>
+        <a href="companies.html">For Companies</a>
+        <a href="patients.html">For Patients</a>
+        <a href="resources.html">Resources &amp; Blog</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Slogan -->
+    <section class="slogan">
+      <div class="page slogan-inner">
+        <div class="eyebrow">
+          <span class="pulse" aria-hidden="true"></span>
+          <span>For Companies</span>
+        </div>
+        <h1>Clearer China registration paths.</h1>
+        <p class="lead">Brücke supports medical device teams with pathway review, technical documentation and practical coordination for China registration work.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="contact.html">Start a company inquiry</a>
+          <a class="btn btn-soft" href="#scope">View service scope</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Service Scope -->
+    <section id="scope" class="section band band-soft">
+      <div class="page">
+        <div class="text-block">
+          <p class="kicker">What We Support</p>
+          <h2>Registration work made visible, organized and easier to discuss.</h2>
+          <p class="sub">The service can start as an early pathway review or expand into documentation and coordination support as the project becomes more concrete.</p>
+        </div>
+
+        <div class="capability-list">
+          <article class="capability-row">
+            <h3>Product classification</h3>
+            <p>Review intended use, technical characteristics and comparable product context to help frame likely classification questions and information gaps.</p>
+          </article>
+          <article class="capability-row">
+            <h3>Registration pathway review</h3>
+            <p>Map the likely registration route, evidence requirements, testing considerations and project dependencies before major resources are committed.</p>
+          </article>
+          <article class="capability-row">
+            <h3>Technical documentation</h3>
+            <p>Support organization of technical files, product descriptions, risk materials, test reports and document structure for China-facing review.</p>
+          </article>
+          <article class="capability-row">
+            <h3>Product technical requirements</h3>
+            <p>Help prepare and review product technical requirements so performance indicators, test items and document language are clearer.</p>
+          </article>
+          <article class="capability-row">
+            <h3>Testing and clinical strategy</h3>
+            <p>Coordinate registration testing preparation and support clinical evaluation strategy discussions based on product type and available evidence.</p>
+          </article>
+          <article class="capability-row">
+            <h3>Dossier and supplement response</h3>
+            <p>Help organize submission dossier materials, identify practical gaps and support responses to review questions or supplemental documentation needs.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="section band band-deep">
+      <div class="page">
+        <p class="kicker">Working Flow</p>
+        <h2>A common route from product context to registration-ready communication.</h2>
+        <div class="process" aria-label="Company consulting process">
+          <article class="step">
+            <span>01</span>
+            <h3>Understand</h3>
+            <p>Collect intended use, device features, certificates, target market and timeline.</p>
+          </article>
+          <article class="step">
+            <span>02</span>
+            <h3>Review</h3>
+            <p>Frame classification, pathway, testing and evidence questions for China.</p>
+          </article>
+          <article class="step">
+            <span>03</span>
+            <h3>Organize</h3>
+            <p>Structure technical files, product requirements and supporting materials.</p>
+          </article>
+          <article class="step">
+            <span>04</span>
+            <h3>Coordinate</h3>
+            <p>Support testing, translation, local communication and review preparation.</p>
+          </article>
+          <article class="step">
+            <span>05</span>
+            <h3>Respond</h3>
+            <p>Help clarify document gaps and prepare practical supplement responses.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Advantages -->
+    <section class="section band">
+      <div class="page">
+        <div class="text-block">
+          <p class="kicker">Why Brücke</p>
+          <h2>Built for cross-border teams that need clear China-facing execution.</h2>
+          <p class="sub">Our advantage is not a promise of outcome. It is the ability to make regulatory work easier to understand, prepare and communicate.</p>
+        </div>
+
+        <div class="advantage-grid">
+          <article class="advantage">
+            <h3>China registration context</h3>
+            <p>Support grounded in local pathway expectations, document habits and practical communication needs.</p>
+          </article>
+          <article class="advantage">
+            <h3>Technical documentation discipline</h3>
+            <p>Careful organization of product information, evidence, requirements and review questions before they become project delays.</p>
+          </article>
+          <article class="advantage">
+            <h3>Bilingual coordination</h3>
+            <p>Structured English and Chinese communication for overseas teams, local partners, testing institutions and documentation workflows.</p>
+          </article>
+          <article class="advantage">
+            <h3>Practical project sense</h3>
+            <p>Focus on what needs to happen next: missing files, unclear claims, testing dependencies and decision points.</p>
+          </article>
+          <article class="advantage">
+            <h3>Medical device background</h3>
+            <p>Familiarity with technical product information, risk materials, performance requirements and evidence translation.</p>
+          </article>
+          <article class="advantage">
+            <h3>Calm stakeholder communication</h3>
+            <p>A steady working style for teams navigating unfamiliar systems, long timelines and changing documentation needs.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preparation -->
+    <section class="section band band-soft">
+      <div class="page">
+        <div class="text-block">
+          <p class="kicker">Before We Start</p>
+          <h2>Helpful materials for the first pathway discussion.</h2>
+          <p class="sub">A complete file set is not required for the first conversation. The goal is to understand the product and identify the next useful review step.</p>
+        </div>
+
+        <div class="prep-grid">
+          <article class="prep-card">
+            <h3>Product basics</h3>
+            <ul>
+              <li>Product name and model</li>
+              <li>Intended use</li>
+              <li>Device structure and key features</li>
+              <li>Target user and clinical setting</li>
+            </ul>
+          </article>
+          <article class="prep-card">
+            <h3>Existing evidence</h3>
+            <ul>
+              <li>Certificates or approvals in other markets</li>
+              <li>Test reports or validation materials</li>
+              <li>Clinical evaluation or literature materials</li>
+              <li>Risk management documents</li>
+            </ul>
+          </article>
+          <article class="prep-card">
+            <h3>Project context</h3>
+            <ul>
+              <li>Target China timeline</li>
+              <li>Current local partner status</li>
+              <li>Main regulatory questions</li>
+              <li>Known document gaps</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="note-card">
+          <p>For early-stage teams, we can begin with a short product profile and a list of questions. For later-stage projects, we can review the dossier structure, technical requirements and supplement response needs in more detail.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-band">
+      <div class="page">
+        <div class="cta-panel">
+          <div>
+            <p class="kicker">Next Step</p>
+            <h2>Send the product context. We will help organize the first regulatory question.</h2>
+          </div>
+          <a class="btn btn-primary" href="contact.html">Start a company inquiry</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="page footer-grid">
+      <div>
+        <a class="brand" href="index.html#home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>brücke</span>
+        </a>
+        <p>Healthcare access in China. Bridging healthcare, connecting hope.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <a href="companies.html">Medical device consulting</a>
+        <a href="patients.html">International patient services</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <span>hello@example.com</span>
+        <span>English communication</span>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="#">Privacy placeholder</a>
+        <a href="#">Legal placeholder</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
