@@ -6,17 +6,32 @@
   <title>Resources & Blog | brücke</title>
   <style>
     :root {
-      --ink: #173247;
-      --muted: #607484;
-      --blue: #22577a;
-      --teal: #38a3a5;
-      --green: #57cc99;
-      --mint: #80ed99;
-      --soft: #c7f9cc;
-      --warm: #fffaf1;
-      --surface: rgba(255, 255, 255, 0.82);
-      --line: rgba(34, 87, 122, 0.14);
-      --shadow: 0 18px 44px rgba(34, 87, 122, 0.10);
+      --bg-white: #FFFFFF;
+      --nav-bg: #FFFFFF;
+      --nav-text: #264B92;
+      --nav-text-active: #021250;
+      --nav-border: #E5E5E5;
+      --brand-blue: #264B92;
+      --deep-navy: #021250;
+      --action-red: #C92341;
+      --text-gray: #4D4D4D;
+      --text-dark: #1D1D1F;
+      --soft-blue: #E8F1FA;
+      --soft-blue-2: #F3F7FC;
+      --accent-gold: #F1BF00;
+      --success-green: #00B894;
+      --warning-cream: #FFF5D6;
+      --ink: var(--text-dark);
+      --muted: var(--text-gray);
+      --blue: var(--deep-navy);
+      --teal: var(--brand-blue);
+      --green: var(--soft-blue);
+      --mint: var(--action-red);
+      --soft: var(--soft-blue-2);
+      --warm: var(--bg-white);
+      --surface: rgba(255, 255, 255, 0.94);
+      --line: var(--nav-border);
+      --shadow: 0 16px 36px rgba(2, 18, 80, 0.08);
       --radius: 24px;
     }
 
@@ -32,10 +47,7 @@
       margin: 0;
       font-family: "Segoe UI", Arial, Helvetica, sans-serif;
       color: var(--ink);
-      background:
-        radial-gradient(circle at 8% 3%, rgba(199, 249, 204, 0.92), transparent 24%),
-        radial-gradient(circle at 92% 9%, rgba(128, 237, 153, 0.30), transparent 25%),
-        linear-gradient(180deg, #fffaf1 0%, #f4fff4 42%, #f7fbf8 100%);
+      background: var(--bg-white);
     }
 
     a {
@@ -103,8 +115,8 @@
       top: 0;
       z-index: 20;
       font-family: "Segoe UI", Arial, Helvetica, sans-serif;
-      background: rgba(34, 87, 122, 0.92);
-      border-bottom: 1px solid rgba(199, 249, 204, 0.22);
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--nav-border);
       backdrop-filter: blur(18px);
     }
 
@@ -120,7 +132,7 @@
       display: inline-flex;
       align-items: center;
       gap: 12px;
-      color: #ffffff;
+      color: var(--brand-blue);
       font-size: 25px;
       font-weight: 900;
       line-height: 1;
@@ -132,7 +144,7 @@
       height: 38px;
       flex: 0 0 38px;
       border-radius: 14px;
-      background: linear-gradient(135deg, var(--blue), var(--teal) 48%, var(--green));
+      background: linear-gradient(135deg, var(--deep-navy), var(--brand-blue));
       box-shadow: none;
     }
 
@@ -162,7 +174,7 @@
       display: flex;
       align-items: center;
       gap: 18px;
-      color: rgba(255, 255, 255, 0.86);
+      color: var(--nav-text);
       font-size: 14px;
       font-weight: 720;
       line-height: 1;
@@ -173,9 +185,10 @@
       border-bottom: 2px solid transparent;
     }
 
-    .nav-links a:hover {
-      color: var(--soft);
-      border-color: var(--mint);
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--nav-text-active);
+      border-color: var(--action-red);
     }
 
     .resource-hero {
@@ -191,7 +204,7 @@
 
     .category-row span {
       padding: 8px 11px;
-      color: #365b6d;
+      color: var(--text-gray);
       background: rgba(255, 255, 255, 0.72);
       border: 1px solid var(--line);
       border-radius: 999px;
@@ -210,32 +223,32 @@
       border: 1px solid var(--line);
       border-radius: var(--radius);
       background: rgba(255, 255, 255, 0.78);
-      box-shadow: 0 12px 30px rgba(34, 87, 122, 0.06);
+      box-shadow: 0 12px 30px rgba(2, 18, 80, 0.06);
       transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
     .blog-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 18px 36px rgba(34, 87, 122, 0.10);
+      box-shadow: 0 18px 36px rgba(2, 18, 80, 0.10);
     }
 
     .blog-img {
       min-height: 178px;
-      background: linear-gradient(135deg, rgba(34, 87, 122, 0.12), rgba(87, 204, 153, 0.25));
+      background: linear-gradient(135deg, rgba(2, 18, 80, 0.12), rgba(232, 241, 250, 0.25));
       background-position: center;
       background-size: cover;
     }
 
     .blog-card:nth-child(1) .blog-img {
-      background-image: linear-gradient(135deg, rgba(34, 87, 122, 0.28), rgba(87, 204, 153, 0.22)), url("https://images.unsplash.com/photo-1576671081837-49000212a370?auto=format&fit=crop&w=900&q=80");
+      background-image: linear-gradient(135deg, rgba(2, 18, 80, 0.28), rgba(232, 241, 250, 0.22)), url("https://images.unsplash.com/photo-1576671081837-49000212a370?auto=format&fit=crop&w=900&q=80");
     }
 
     .blog-card:nth-child(2) .blog-img {
-      background-image: linear-gradient(135deg, rgba(34, 87, 122, 0.24), rgba(199, 249, 204, 0.36)), url("https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80");
+      background-image: linear-gradient(135deg, rgba(2, 18, 80, 0.24), rgba(243, 247, 252, 0.36)), url("https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80");
     }
 
     .blog-card:nth-child(3) .blog-img {
-      background-image: linear-gradient(135deg, rgba(34, 87, 122, 0.24), rgba(56, 163, 165, 0.20)), url("https://images.unsplash.com/photo-1581093458791-9d42cc69f3b5?auto=format&fit=crop&w=900&q=80");
+      background-image: linear-gradient(135deg, rgba(2, 18, 80, 0.24), rgba(38, 75, 146, 0.20)), url("https://images.unsplash.com/photo-1581093458791-9d42cc69f3b5?auto=format&fit=crop&w=900&q=80");
     }
 
     .blog-body {
@@ -262,9 +275,10 @@
 
     .footer {
       margin-top: 42px;
-      padding: 38px 0 52px;
-      color: var(--muted);
-      border-top: 1px solid var(--line);
+      padding: 42px 0 56px;
+      color: rgba(255, 255, 255, 0.74);
+      background: var(--deep-navy);
+      border-top: 0;
     }
 
     .footer-grid {
@@ -280,7 +294,7 @@
 
     .footer h4 {
       margin: 0 0 12px;
-      color: var(--blue);
+      color: #ffffff;
       font-size: 14px;
     }
 
@@ -289,6 +303,16 @@
       display: block;
       margin-top: 8px;
       font-size: 14px;
+    }
+
+    .footer p,
+    .footer a,
+    .footer span {
+      color: rgba(255, 255, 255, 0.74);
+    }
+
+    .footer .brand {
+      color: #ffffff;
     }
 
     @media (max-width: 980px) {
@@ -339,7 +363,7 @@
         <a href="index.html#home">Home</a>
         <a href="companies.html">For Companies</a>
         <a href="patients.html">For Patients</a>
-        <a href="resources.html">Resources &amp; Blog</a>
+        <a class="active" href="resources.html">Resources &amp; Blog</a>
         <a href="contact.html">Contact Us</a>
       </nav>
     </div>
@@ -348,9 +372,8 @@
   <main class="page">
     <!-- Resources Hero -->
     <section class="resource-hero">
-      <p class="kicker">Resources &amp; Blog</p>
-      <h1>Guides, notes and service experience.</h1>
-      <p class="sub">A calm content area for practical articles, project notes and China healthcare access guidance.</p>
+      <h1>Resources &amp; Blog</h1>
+      <p class="sub">Explore our growing library of resources and experiences.</p>
     </section>
 
     <!-- Resources & Blog -->

@@ -6,18 +6,33 @@
   <title>brücke | Healthcare Access in China</title>
   <style>
     :root {
-      --ink: #173247;
-      --muted: #607484;
-      --blue: #22577a;
-      --teal: #38a3a5;
-      --green: #57cc99;
-      --mint: #80ed99;
-      --soft: #c7f9cc;
-      --warm: #fffaf1;
-      --surface: rgba(255, 255, 255, 0.82);
+      --bg-white: #FFFFFF;
+      --nav-bg: #FFFFFF;
+      --nav-text: #264B92;
+      --nav-text-active: #021250;
+      --nav-border: #E5E5E5;
+      --brand-blue: #264B92;
+      --deep-navy: #021250;
+      --action-red: #C92341;
+      --text-gray: #4D4D4D;
+      --text-dark: #1D1D1F;
+      --soft-blue: #E8F1FA;
+      --soft-blue-2: #F3F7FC;
+      --accent-gold: #F1BF00;
+      --success-green: #00B894;
+      --warning-cream: #FFF5D6;
+      --ink: var(--text-dark);
+      --muted: var(--text-gray);
+      --blue: var(--deep-navy);
+      --teal: var(--brand-blue);
+      --green: var(--soft-blue);
+      --mint: var(--action-red);
+      --soft: var(--soft-blue-2);
+      --warm: var(--bg-white);
+      --surface: rgba(255, 255, 255, 0.94);
       --surface-solid: #ffffff;
-      --line: rgba(34, 87, 122, 0.14);
-      --shadow: 0 18px 44px rgba(34, 87, 122, 0.10);
+      --line: var(--nav-border);
+      --shadow: 0 16px 36px rgba(2, 18, 80, 0.08);
       --radius: 24px;
     }
 
@@ -33,10 +48,7 @@
       margin: 0;
       font-family: "Segoe UI", Arial, Helvetica, sans-serif;
       color: var(--ink);
-      background:
-        radial-gradient(circle at 8% 3%, rgba(199, 249, 204, 0.92), transparent 24%),
-        radial-gradient(circle at 92% 9%, rgba(128, 237, 153, 0.30), transparent 25%),
-        linear-gradient(180deg, #fffaf1 0%, #f4fff4 42%, #f7fbf8 100%);
+      background: var(--bg-white);
     }
 
     a {
@@ -137,14 +149,14 @@
     input:focus-visible,
     select:focus-visible,
     textarea:focus-visible {
-      outline: 3px solid rgba(128, 237, 153, 0.55);
+      outline: 3px solid rgba(38, 75, 146, 0.22);
       outline-offset: 2px;
     }
 
     .btn-primary {
       color: #ffffff;
-      background: linear-gradient(135deg, var(--blue), var(--teal) 52%, var(--green));
-      box-shadow: 0 16px 34px rgba(34, 87, 122, 0.20);
+      background: var(--action-red);
+      box-shadow: 0 14px 28px rgba(201, 35, 65, 0.22);
     }
 
     .btn-soft {
@@ -154,8 +166,8 @@
     }
 
     .btn-soft:hover {
-      border-color: rgba(56, 163, 165, 0.42);
-      box-shadow: 0 12px 28px rgba(34, 87, 122, 0.08);
+      border-color: rgba(38, 75, 146, 0.28);
+      box-shadow: 0 12px 26px rgba(2, 18, 80, 0.08);
     }
 
     /* Header */
@@ -164,8 +176,8 @@
       top: 0;
       z-index: 20;
       font-family: "Segoe UI", Arial, Helvetica, sans-serif;
-      background: rgba(34, 87, 122, 0.92);
-      border-bottom: 1px solid rgba(199, 249, 204, 0.22);
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--nav-border);
       backdrop-filter: blur(18px);
     }
 
@@ -181,7 +193,7 @@
       display: inline-flex;
       align-items: center;
       gap: 12px;
-      color: #ffffff;
+      color: var(--brand-blue);
       font-size: 25px;
       font-weight: 900;
       line-height: 1;
@@ -193,7 +205,7 @@
       height: 38px;
       flex: 0 0 38px;
       border-radius: 14px;
-      background: linear-gradient(135deg, var(--blue), var(--teal) 48%, var(--green));
+      background: linear-gradient(135deg, var(--deep-navy), var(--brand-blue));
       box-shadow: none;
     }
 
@@ -223,7 +235,7 @@
       display: flex;
       align-items: center;
       gap: 18px;
-      color: rgba(255, 255, 255, 0.86);
+      color: var(--nav-text);
       font-size: 14px;
       font-weight: 720;
       line-height: 1;
@@ -234,9 +246,10 @@
       border-bottom: 2px solid transparent;
     }
 
-    .nav-links a:hover {
-      color: var(--soft);
-      border-color: var(--mint);
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--nav-text-active);
+      border-color: var(--action-red);
     }
 
     /* Hero */
@@ -271,13 +284,13 @@
       height: 8px;
       border-radius: 50%;
       background: var(--green);
-      box-shadow: 0 0 0 6px rgba(87, 204, 153, 0.18);
+      box-shadow: 0 0 0 6px rgba(232, 241, 250, 0.18);
     }
 
     .lead {
       max-width: 650px;
       margin: 0;
-      color: #415d6d;
+      color: var(--text-gray);
       font-size: 19px;
       line-height: 1.72;
     }
@@ -309,7 +322,7 @@
       color: #ffffff;
       border-radius: 26px;
       background:
-        linear-gradient(135deg, rgba(34, 87, 122, 0.92), rgba(56, 163, 165, 0.84), rgba(87, 204, 153, 0.70)),
+        linear-gradient(135deg, rgba(2, 18, 80, 0.92), rgba(38, 75, 146, 0.78)),
         url("https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=1200&q=80");
       background-position: center;
       background-size: cover;
@@ -356,8 +369,8 @@
 
     .route-card:hover {
       transform: translateY(-2px);
-      border-color: rgba(56, 163, 165, 0.42);
-      box-shadow: 0 12px 28px rgba(34, 87, 122, 0.08);
+      border-color: rgba(38, 75, 146, 0.28);
+      box-shadow: 0 12px 26px rgba(2, 18, 80, 0.08);
     }
 
     .route-dot {
@@ -414,7 +427,7 @@
       border: 1px solid var(--line);
       border-radius: var(--radius);
       background: var(--surface);
-      box-shadow: 0 14px 34px rgba(34, 87, 122, 0.07);
+      box-shadow: 0 14px 34px rgba(2, 18, 80, 0.07);
       scroll-margin-top: 96px;
     }
 
@@ -425,7 +438,7 @@
       bottom: 24px;
       width: 112px;
       height: 58px;
-      border: 2px solid rgba(56, 163, 165, 0.24);
+      border: 2px solid rgba(38, 75, 146, 0.24);
       border-bottom: 0;
       border-radius: 120px 120px 0 0;
     }
@@ -435,7 +448,7 @@
       align-items: center;
       padding: 8px 12px;
       color: var(--blue);
-      background: rgba(199, 249, 204, 0.72);
+      background: rgba(243, 247, 252, 0.72);
       border-radius: 999px;
       font-size: 12px;
       font-weight: 850;
@@ -476,7 +489,7 @@
       border: 1px solid var(--line);
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.68);
-      color: #365b6d;
+      color: var(--text-gray);
       font-size: 13px;
       font-weight: 720;
       line-height: 1.35;
@@ -512,7 +525,7 @@
       grid-template-columns: 46px 1fr;
       gap: 12px;
       padding: 14px;
-      border: 1px solid rgba(34, 87, 122, 0.10);
+      border: 1px solid rgba(2, 18, 80, 0.10);
       border-radius: 18px;
       background: rgba(255, 255, 255, 0.70);
     }
@@ -545,9 +558,10 @@
     /* Footer */
     .footer {
       margin-top: 42px;
-      padding: 38px 0 52px;
-      color: var(--muted);
-      border-top: 1px solid var(--line);
+      padding: 42px 0 56px;
+      color: rgba(255, 255, 255, 0.74);
+      background: var(--deep-navy);
+      border-top: 0;
     }
 
     .footer-grid {
@@ -563,7 +577,7 @@
 
     .footer h4 {
       margin: 0 0 12px;
-      color: var(--blue);
+      color: #ffffff;
       font-size: 14px;
     }
 
@@ -572,6 +586,16 @@
       display: block;
       margin-top: 8px;
       font-size: 14px;
+    }
+
+    .footer p,
+    .footer a,
+    .footer span {
+      color: rgba(255, 255, 255, 0.74);
+    }
+
+    .footer .brand {
+      color: #ffffff;
     }
 
     @media (max-width: 980px) {
@@ -662,7 +686,7 @@
 
       <!-- Navigation -->
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="index.html#home">Home</a>
+        <a class="active" href="index.html#home">Home</a>
         <a href="companies.html">For Companies</a>
         <a href="patients.html">For Patients</a>
         <a href="resources.html">Resources &amp; Blog</a>
