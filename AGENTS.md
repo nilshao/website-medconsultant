@@ -89,7 +89,7 @@
 - follow-up communication
 - remote consultation coordination
 
-## 视觉规范
+## Website Color & Visual Style Guide
 
 这个项目是医疗器械法规咨询和跨境医疗资源连接网站，视觉要专业、干净、可信、国际化，不能像旅游网站、运动品牌、消费品活动页，也不要过度活泼或攻击性太强。
 
@@ -140,6 +140,31 @@
 - 金色 `#F1BF00` 只用于小徽章、重点数字或认证类强调
 - 绿色 `#00B894` 只用于成功状态、通过状态、提交成功等正向状态
 - 奶油色 `#FFF5D6` 可用于温和提示或 warning notice
+
+顶部导航建议：
+
+```css
+.site-header {
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--nav-border);
+}
+
+.nav-links {
+  color: var(--nav-text);
+}
+
+.nav-links a.active {
+  color: var(--nav-text-active);
+  border-bottom: 2px solid var(--action-red);
+}
+
+.btn-primary {
+  background: var(--action-red);
+  color: #FFFFFF;
+}
+```
+
+深蓝 `#021250` 不要作为顶部常驻背景。它更适合用于 footer、首页底部信任区、数据背书区、Why choose us 深色模块、案例区或合规能力总结区。
 
 推荐色彩占比：
 
