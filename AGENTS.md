@@ -354,7 +354,7 @@ Clean modern editorial comic illustration. Human-centered composition. Blue, gre
 
 `resources.html` 是独立 News & Blog 页面，承载新闻、博客、法规引用、法规解读、项目经验和资源卡片。页面首屏要比首页 Hero 更紧凑，不要做成过大的 landing hero。文章卡片题图如果还没有真实配图，先使用中性的占位题图，不要把首页业务插画硬塞进每篇文章卡片，也不要依赖外部 Unsplash 图片链接。News & Blog 的内容重点放在法规引用、法规解读、项目经验、医疗体系沟通和一般性 healthcare access 信息，避免写患者个人准备、病历细节、真实患者案例或任何容易涉及个人隐私的信息。
 
-News & Blog 页面的首屏主视觉使用 `resources/news_blogs_comic.png`，图片应干净展示，不要再包成卡片或 featured article。首屏文案保持简短。文章卡片的单篇题图仍优先等待真实配图；没有真实配图时使用中性占位样式。
+News & Blog 页面的首屏主视觉使用 `resources/news_blogs_comic.png`，图片应干净展示，不要再包成卡片或 featured article，但可以保留 `28px` 圆角和轻阴影以匹配全站视觉。首屏文案保持简短。文章卡片的单篇题图仍优先等待真实配图；没有真实配图时使用中性占位样式。
 
 Contact Us 页面应使用 `resources/contact_us_comic.png` 作为主要视觉插画，不要继续使用外部 Unsplash 医疗照片。Contact 页面保持旧版白底、浅蓝、品牌蓝、红色 CTA 的视觉标准，结构以清晰联系入口和表单转化为主。
 
