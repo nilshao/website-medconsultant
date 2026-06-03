@@ -64,6 +64,7 @@
       font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
       color: var(--color-text-main);
       background: var(--color-bg);
+      overflow-x: hidden;
     }
 
     a {
@@ -185,6 +186,16 @@
       box-shadow: 0 12px 26px rgba(2, 18, 80, 0.08);
     }
 
+    .btn-service {
+      color: #ffffff;
+      background: var(--color-primary);
+      box-shadow: 0 12px 26px rgba(38, 75, 146, 0.18);
+    }
+
+    .btn-service:hover {
+      background: var(--color-primary-dark);
+    }
+
     /* Header */
     .site-header {
       position: sticky;
@@ -269,17 +280,31 @@
 
     /* Hero */
     .hero {
+      position: relative;
+      isolation: isolate;
       min-height: min(720px, calc(100vh - 100px));
       display: grid;
       grid-template-columns: minmax(0, 0.82fr) minmax(520px, 1.18fr);
       gap: 44px;
       align-items: center;
-      margin: var(--space-5) auto 0;
-      padding: 36px;
-      border: 1px solid var(--color-border-soft);
-      border-radius: 32px;
+      margin: 0 auto;
+      padding: 48px 0 64px;
+      border: 0;
+      background: transparent;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 100vw;
+      transform: translateX(-50%);
       background:
-        linear-gradient(135deg, var(--color-bg-soft) 0%, #ffffff 52%, var(--color-bg-blue) 100%);
+        linear-gradient(135deg, #ffffff 0%, var(--color-bg-soft) 54%, var(--color-bg-blue) 100%);
+      border-bottom: 1px solid var(--color-border-soft);
     }
 
     .hero-copy {
@@ -313,18 +338,6 @@
       color: var(--color-text-secondary);
       font-size: var(--text-md);
       line-height: 1.72;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 30px;
-    }
-
-    .hero-actions .btn {
-      min-width: 242px;
-      font-size: var(--text-sm);
     }
 
     .hero-entry-grid {
@@ -399,9 +412,8 @@
 
     /* Pathways */
     .pathway-section {
-      padding: var(--space-8) 0;
-      background: var(--color-bg-soft);
-      border-top: 1px solid var(--color-border-soft);
+      padding: 60px 0;
+      background: var(--color-bg);
       border-bottom: 1px solid var(--color-border-soft);
     }
 
@@ -411,12 +423,22 @@
       gap: 18px;
     }
 
+    .pathway-section .sub {
+      max-width: 820px;
+    }
+
     .pathway-card {
-      padding: 28px;
+      padding: 24px;
       border: 1px solid var(--color-border-soft);
       border-radius: var(--radius-card);
       background: #ffffff;
       box-shadow: 0 12px 28px rgba(2, 18, 80, 0.06);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .pathway-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 36px rgba(2, 18, 80, 0.09);
     }
 
     .pathway-label,
@@ -432,8 +454,8 @@
     }
 
     .pathway-card h3 {
-      margin: 18px 0 12px;
-      font-size: 24px;
+      margin: 18px 0 10px;
+      font-size: var(--text-xl);
     }
 
     .pathway-card p {
@@ -444,64 +466,79 @@
 
     /* Why */
     .why-section {
-      padding: var(--space-8) 0;
-      color: #ffffff;
-      background: var(--color-primary-dark);
+      padding: 56px 0;
+      background: var(--color-bg-soft);
+      border-top: 1px solid var(--color-border-soft);
+      border-bottom: 1px solid var(--color-border-soft);
     }
 
-    .why-layout {
+    .why-header {
       display: grid;
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-      gap: 38px;
-      align-items: start;
+      grid-template-columns: minmax(0, 1.1fr) minmax(240px, 0.55fr);
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 24px;
     }
 
-    .why-section h2,
-    .why-section h3 {
-      color: #ffffff;
+    .why-section h2 {
+      color: var(--color-primary-dark);
     }
 
     .why-section .kicker {
-      color: var(--color-gold);
+      color: var(--color-primary);
     }
 
     .why-section p {
-      color: rgba(255, 255, 255, 0.76);
-      font-size: 17px;
-      line-height: 1.78;
+      color: var(--color-text-secondary);
+      font-size: var(--text-base);
+      line-height: 1.72;
     }
 
     .why-points {
       display: grid;
-      gap: 12px;
-    }
-
-    .why-visual {
-      display: grid;
-      gap: 16px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
     }
 
     .why-image {
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: var(--radius-large);
-      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--color-border-soft);
+      border-radius: var(--radius-card);
+      background: #ffffff;
+      box-shadow: 0 12px 28px rgba(2, 18, 80, 0.06);
     }
 
     .why-image img {
       width: 100%;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 3 / 2;
       object-fit: cover;
       display: block;
     }
 
     .why-point {
-      padding: 18px 20px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.06);
-      color: #ffffff;
-      font-weight: 700;
+      padding: 22px;
+      border: 1px solid var(--color-border-soft);
+      border-radius: var(--radius-card);
+      background: #ffffff;
+      box-shadow: 0 12px 28px rgba(2, 18, 80, 0.06);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .why-point:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 36px rgba(2, 18, 80, 0.09);
+    }
+
+    .why-point h3 {
+      margin: 0 0 10px;
+      font-size: var(--text-lg);
+    }
+
+    .why-point p {
+      margin: 0;
+      color: var(--color-text-secondary);
+      font-size: var(--text-sm);
+      line-height: 1.62;
     }
 
     /* Resources */
@@ -606,10 +643,17 @@
 
       .hero-entry-grid,
       .pathway-grid,
-      .why-layout,
       .resource-grid,
       .footer-grid {
         grid-template-columns: 1fr;
+      }
+
+      .why-header {
+        grid-template-columns: 1fr;
+      }
+
+      .why-points {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
@@ -638,15 +682,15 @@
         font-size: var(--text-base);
       }
 
-      .hero-actions .btn {
-        width: 100%;
-        min-width: 0;
-      }
-
       .hero-service-body,
       .pathway-card,
+      .why-point,
       .resource-card {
         padding: var(--space-5);
+      }
+
+      .why-points {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -654,17 +698,17 @@
 <body>
   <header class="site-header">
     <div class="page nav">
-      <a class="brand" href="index.html#home" aria-label="brücke home">
+      <a class="brand" href="index.html" aria-label="brücke home">
         <span class="brand-mark" aria-hidden="true"></span>
         <span>brücke</span>
       </a>
 
       <!-- Navigation -->
       <nav class="nav-links" aria-label="Primary navigation">
-        <a class="active" href="index.html#home">Home</a>
+        <a class="active" href="index.html">Home</a>
         <a href="companies.html">For Companies</a>
         <a href="patients.html">For Patients</a>
-        <a href="resources.html">Resources &amp; Blog</a>
+        <a href="resources.html">News &amp; Blog</a>
         <a href="contact.html">Contact Us</a>
       </nav>
     </div>
@@ -683,10 +727,6 @@
           We support medical device companies entering selected Asian healthcare markets, and help international patients access medical care in China.
         </p>
 
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="companies.html">Medical Device Registration</a>
-          <a class="btn btn-primary" href="patients.html">Medical Travel to China</a>
-        </div>
       </div>
 
       <div class="hero-entry-grid" aria-label="Business entry points">
@@ -697,8 +737,8 @@
           <div class="hero-service-body">
             <h2>Medical Device Registration Consulting</h2>
             <div class="hero-service-subtitle">FDA · NMPA · India · Southeast Asia</div>
-            <p>Regulatory pathway review, technical documentation and submission support for selected major and emerging healthcare markets.</p>
-            <a class="btn btn-primary" href="companies.html">Explore regulatory services</a>
+            <p>Regulatory support for FDA, NMPA, India and Southeast Asian markets.</p>
+            <a class="btn btn-service" href="companies.html">Explore regulatory services</a>
           </div>
         </article>
 
@@ -709,8 +749,8 @@
           <div class="hero-service-body">
             <h2>Medical Travel Support in China</h2>
             <div class="hero-service-subtitle">Hospital matching · Translation · Visit coordination</div>
-            <p>Support for international patients preparing for medical visits, hospital communication and care coordination in China.</p>
-            <a class="btn btn-primary" href="patients.html">Plan a medical visit</a>
+            <p>Patient support for hospital matching, translation and visit coordination in China.</p>
+            <a class="btn btn-service" href="patients.html">Plan a medical visit</a>
           </div>
         </article>
       </div>
@@ -723,20 +763,21 @@
           <div>
             <p class="kicker">Two pathways</p>
             <h2>Two pathways, one bridge.</h2>
+            <p class="sub">Cross-border healthcare is difficult because regulation, documentation, language and clinical communication often move separately. brücke helps bring these parts into one clearer path.</p>
           </div>
         </div>
 
         <div class="pathway-grid">
           <article class="pathway-card">
-            <span class="pathway-label">For medical device companies</span>
-            <h3>Regulatory route and documentation support</h3>
-            <p>We help companies understand regulatory pathways, prepare technical documentation, coordinate registration testing and support submission preparation for FDA, NMPA, India and Southeast Asian markets.</p>
+            <span class="pathway-label">For companies</span>
+            <h3>Market access clarity</h3>
+            <p>Clarify market access requirements and prepare registration materials with a structured workflow.</p>
           </article>
 
           <article class="pathway-card">
-            <span class="pathway-label">For international patients</span>
-            <h3>Medical visit preparation and communication</h3>
-            <p>We help international patients organize medical records, match hospitals or specialists, coordinate appointments, prepare translations and communicate with care providers in China.</p>
+            <span class="pathway-label">For patients</span>
+            <h3>Medical visit coordination</h3>
+            <p>Organize medical information and communication before, during and after a medical visit in China.</p>
           </article>
         </div>
       </div>
@@ -744,34 +785,45 @@
 
     <!-- Why Choose brücke -->
     <section class="why-section">
-      <div class="page why-layout">
-        <div>
-          <p class="kicker">Why brücke</p>
-          <h2>Why choose brücke</h2>
-          <p>Cross-border healthcare is not only about translation. It requires understanding regulation, clinical communication, documentation, patient expectations and local healthcare systems.</p>
-          <p>We help make the process clearer, more structured and easier to move forward.</p>
-        </div>
-
-        <div class="why-visual">
+      <div class="page">
+        <div class="why-header">
+          <div>
+            <p class="kicker">Why brücke</p>
+            <h2>Why choose brücke</h2>
+            <p>We help companies and patients move through cross-border healthcare with clearer documentation, communication and coordination.</p>
+          </div>
           <div class="why-image">
             <img src="resources/choose_us_comic.png" alt="People coordinating cross-border healthcare services" />
           </div>
-          <div class="why-points" aria-label="Advantages">
-            <div class="why-point">Regulatory understanding</div>
-            <div class="why-point">Medical and technical communication</div>
-            <div class="why-point">Clinical coordination experience</div>
-            <div class="why-point">Bilingual documentation support</div>
+        </div>
+
+        <div class="why-points" aria-label="Advantages">
+          <div class="why-point">
+            <h3>Regulatory clarity</h3>
+            <p>Support for understanding market access routes and documentation requirements.</p>
+          </div>
+          <div class="why-point">
+            <h3>Bilingual communication</h3>
+            <p>Medical and technical communication across languages and healthcare systems.</p>
+          </div>
+          <div class="why-point">
+            <h3>Clinical coordination</h3>
+            <p>Structured coordination with hospitals, specialists and care providers.</p>
+          </div>
+          <div class="why-point">
+            <h3>Structured documentation</h3>
+            <p>Clear preparation of records, materials and submission-related documents.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Resources & Updates -->
+    <!-- News & Blog -->
     <section class="section page">
       <div class="section-head">
         <div>
-          <p class="kicker">Resources</p>
-          <h2>Resources &amp; Updates</h2>
+          <p class="kicker">News</p>
+          <h2>News &amp; Blog</h2>
           <p class="sub">Practical notes on medical device regulation, China healthcare access and cross-border medical communication.</p>
         </div>
       </div>
@@ -779,7 +831,7 @@
       <div class="resource-grid">
         <article class="resource-card">
           <span class="resource-category">Medical Device Regulation</span>
-          <h3>Understanding FDA, NMPA and Asian market access pathways</h3>
+          <h3>FDA, NMPA and Asian market access pathways</h3>
           <p>A practical guide for medical device companies preparing for cross-border registration.</p>
         </article>
 
@@ -806,7 +858,7 @@
   <footer class="footer">
     <div class="page footer-grid">
       <div>
-        <a class="brand" href="#home">
+        <a class="brand" href="index.html">
           <span class="brand-mark" aria-hidden="true"></span>
           <span>brücke</span>
         </a>

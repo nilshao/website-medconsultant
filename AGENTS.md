@@ -98,7 +98,7 @@
 - 白底作为主视觉基础
 - 蓝色用于导航、信息层级、栏目结构和专业身份
 - 红色只用于 CTA、重要链接、active 下划线和关键操作提示
-- 深蓝用于 footer、信任背书、数据区、法规能力总结等深色模块
+- 深蓝用于 logo、标题、重要文字和 footer 背景
 - 正文使用黑灰和深蓝
 - 深色背景上使用白字
 
@@ -143,9 +143,9 @@
 - 不要大面积使用红色
 - 主标题使用 `#021250` 或 `#264B92`
 - 正文使用 `#4D4D4D`
-- 深色模块使用 `#021250` 背景和白色文字
 - 金色 `#F1BF00` 只用于小徽章、重点数字或认证类强调
 - 绿色 `#00B894` 只用于成功状态、通过状态、提交成功等正向状态
+- 除 footer 外，不要把 `#021250` 深蓝作为整块 section 背景
 - 白色和浅蓝灰用于页面背景
 
 顶部导航建议：
@@ -171,7 +171,7 @@
 }
 ```
 
-深蓝 `#021250` 不要作为顶部常驻背景。它更适合用于 footer、首页底部信任区、数据背书区、Why choose us 深色模块、案例区或合规能力总结区。
+深蓝 `#021250` 不要作为顶部常驻背景。除 footer 外，也不要作为整块 section 背景；它更适合用于 logo、标题、重要文字和 footer。
 
 推荐色彩占比：
 
@@ -314,7 +314,7 @@ Clean modern editorial comic illustration. Human-centered composition. Blue, gre
 
 - 首页首屏业务入口
 - 二级页面服务说明
-- Resources / Blog 卡片辅助图
+- News & Blog 卡片辅助图
 
 不要使用轮播图。两个核心业务入口必须同时出现。
 
@@ -345,12 +345,16 @@ Clean modern editorial comic illustration. Human-centered composition. Blue, gre
 - Hero
 - Two pathways, one bridge
 - Why choose brücke
-- Resources & Updates
+- News & Blog
 - Footer
 
 `contact.html` 是独立 Contact Us / Inquiry 页面，承载完整联系说明和咨询表单。
 
-`resources.html` 是独立 Resources & Blog 页面，承载博客 / 资源卡片。卡片保持图片 + 类别 + 标题 + 副标题描述的形式。
+`resources.html` 是独立 News & Blog 页面，承载新闻、博客、法规引用、法规解读、项目经验和资源卡片。页面首屏要比首页 Hero 更紧凑，不要做成过大的 landing hero。文章卡片题图如果还没有真实配图，先使用中性的占位题图，不要把首页业务插画硬塞进每篇文章卡片，也不要依赖外部 Unsplash 图片链接。News & Blog 的内容重点放在法规引用、法规解读、项目经验、医疗体系沟通和一般性 healthcare access 信息，避免写患者个人准备、病历细节、真实患者案例或任何容易涉及个人隐私的信息。
+
+News & Blog 页面的首屏主视觉使用 `resources/news_blogs_comic.png`，图片应干净展示，不要再包成卡片或 featured article。首屏文案保持简短。文章卡片的单篇题图仍优先等待真实配图；没有真实配图时使用中性占位样式。
+
+Contact Us 页面应使用 `resources/contact_us_comic.png` 作为主要视觉插画，不要继续使用外部 Unsplash 医疗照片。Contact 页面保持旧版白底、浅蓝、品牌蓝、红色 CTA 的视觉标准，结构以清晰联系入口和表单转化为主。
 
 这些模块后续可以迁移成 Shopify sections。
 
@@ -365,7 +369,7 @@ Hero 要体现“一个 brücke 品牌官网，两个清晰业务入口”的结
 - `Home`
 - `For Companies`
 - `For Patients`
-- `Resources & Blog`
+- `News & Blog`
 - `Contact Us`
 
 Hero 左侧用于表达品牌官网定位，保留：
@@ -373,12 +377,15 @@ Hero 左侧用于表达品牌官网定位，保留：
 - eyebrow：`Bridge across healthcare markets and care access`
 - h1：`A bridge into China healthcare.`
 - lead：一句话说明两个业务
-- 两个按钮：`Medical Device Registration`、`Medical Travel to China`
+
+Hero 左侧不要再放 `Medical Device Registration`、`Medical Travel to China` 两个大 CTA，避免和右侧业务入口卡片里的按钮重复。
 
 Hero 右侧必须保留两个带图片的业务入口卡片：
 
 - `Medical Device Registration Consulting`：图片、`FDA · NMPA · India · Southeast Asia`、简短说明、`Explore regulatory services`
 - `Medical Travel Support in China`：图片、`Hospital matching · Translation · Visit coordination`、简短说明、`Plan a medical visit`
+
+Hero 右侧两个业务卡片按钮使用品牌蓝色按钮样式，不要使用白色按钮放在白色卡片里，也不要全部使用红色按钮。红色保留给更关键的全站 CTA。
 
 桌面端 Hero 建议使用左右布局：左侧文案，右侧两个业务图片卡片并列。移动端改为单列，两张卡片上下排列。
 
@@ -394,7 +401,7 @@ Hero 右侧必须保留两个带图片的业务入口卡片：
 - `hero`
 - `two-pathways`
 - `why-choose-brucke`
-- `resources-preview`
+- `news-blog-preview`
 - `footer`
 
 在转换前，`index.html` 应该继续保持可以直接本地预览。
@@ -413,6 +420,12 @@ Hero 右侧必须保留两个带图片的业务入口卡片：
 首页 Hero 的两个业务入口按钮应分别连接到 `companies.html` 和 `patients.html`，不要统一导向 Contact。
 
 如果后续需要根据入口预选 inquiry type，可以在 `contact.html` 上用查询参数或锚点实现，但仍保持一个统一 Contact Us 页面。
+
+## 页面链接与锚点原则
+
+跨页面回到首页时，logo 和 `Home` 链接统一使用 `index.html`，不要使用 `index.html#home`。带 `#home` 的锚点会让浏览器进入首页后再自动滚动一次，用户会看到页面整体被向上拉动。
+
+同一页面内部如果确实需要锚点导航，可以继续使用锚点，但要确认不会造成首屏进入时的跳动感。
 
 ## 导航栏一致性原则
 
