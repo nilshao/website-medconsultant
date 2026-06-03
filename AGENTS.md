@@ -395,6 +395,8 @@ Hero 右侧两个业务卡片按钮使用品牌蓝色按钮样式，不要使用
 
 `companies.html` 和 `patients.html` 是两个独立 landing page。子页面保持导航栏、品牌 logo 和视觉规范一致，但不要机械复制首页 hero。业务页可以采用更像 solution / product page 的结构：一句 slogan 开场，再用横向 section 介绍服务愿景、具体工作内容、通用步骤、工作优势、准备材料和 CTA。
 
+`companies.html` 与 `patients.html` 的首屏也应采用二级页面统一结构：左侧为 kicker、h1、lead 和 CTA，右侧为对应业务插画。`companies.html` 使用 `resources/consultant_comic.png`，`patients.html` 使用 `resources/medic_travelling_comic.png`。图片保持圆角 `28px`，不要做厚重卡片。首屏字体、容器宽度、导航、footer grid 应与 `index.html`、`resources.html`、`contact.html` 保持一致。
+
 ## Shopify 后续方向
 
 如果将来转换为 Shopify，可以按这些 sections 拆：
