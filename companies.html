@@ -34,6 +34,7 @@
       --line: var(--nav-border);
       --shadow: 0 16px 36px rgba(2, 18, 80, 0.08);
       --radius: 24px;
+      --container-max: 1160px;
     }
 
     * {
@@ -46,10 +47,11 @@
 
     body {
       margin: 0;
-      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
       font-weight: 400;
       color: var(--ink);
       background: var(--bg-white);
+      overflow-x: hidden;
     }
 
     a {
@@ -62,7 +64,7 @@
     }
 
     .page {
-      width: min(1160px, calc(100% - 32px));
+      width: min(var(--container-max), calc(100% - 48px));
       margin: 0 auto;
     }
 
@@ -78,28 +80,28 @@
     }
 
     h1 {
-      max-width: 760px;
-      margin: 18px 0 0;
+      max-width: 680px;
+      margin: 20px 0 22px;
       color: var(--blue);
-      font-size: clamp(40px, 6vw, 72px);
-      font-weight: 680;
-      line-height: 1.08;
+      font-size: clamp(42px, 5vw, 64px);
+      font-weight: 700;
+      line-height: 1.02;
       letter-spacing: 0;
     }
 
     h2 {
       margin: 0;
       color: var(--blue);
-      font-size: clamp(30px, 4.4vw, 56px);
-      font-weight: 650;
-      line-height: 1.12;
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700;
+      line-height: 1.08;
       letter-spacing: 0;
     }
 
     h3 {
       margin: 0;
       color: var(--blue);
-      font-weight: 650;
+      font-weight: 700;
       letter-spacing: 0;
     }
 
@@ -111,17 +113,17 @@
       margin: 0 0 12px;
       color: var(--teal);
       font-size: 12px;
-      font-weight: 720;
+      font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
     }
 
     .lead {
-      max-width: 720px;
-      margin-top: 22px;
+      max-width: 660px;
+      margin-top: 0;
       color: var(--text-gray);
-      font-size: 18px;
-      line-height: 1.82;
+      font-size: 16px;
+      line-height: 1.75;
     }
 
     .sub {
@@ -141,7 +143,7 @@
       border: 1px solid transparent;
       border-radius: 999px;
       cursor: pointer;
-      font-weight: 650;
+      font-weight: 700;
       transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
     }
 
@@ -162,16 +164,16 @@
     }
 
     .slogan .btn-primary {
-      color: var(--blue);
-      background: #ffffff;
-      border-color: rgba(255, 255, 255, 0.82);
-      box-shadow: 0 16px 32px rgba(15, 55, 78, 0.20);
+      color: #ffffff;
+      background: var(--action-red);
+      border-color: transparent;
+      box-shadow: 0 14px 28px rgba(201, 35, 65, 0.22);
     }
 
     .slogan .btn-soft {
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.14);
-      border-color: rgba(255, 255, 255, 0.42);
+      color: var(--blue);
+      background: #ffffff;
+      border-color: var(--line);
     }
 
     .btn-soft {
@@ -190,7 +192,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      font-family: inherit;
       background: var(--nav-bg);
       border-bottom: 1px solid var(--nav-border);
       backdrop-filter: blur(18px);
@@ -210,7 +212,7 @@
       gap: 12px;
       color: var(--brand-blue);
       font-size: 25px;
-      font-weight: 900;
+      font-weight: 800;
       line-height: 1;
     }
 
@@ -252,7 +254,7 @@
       gap: 18px;
       color: var(--nav-text);
       font-size: 14px;
-      font-weight: 720;
+      font-weight: 600;
       line-height: 1;
     }
 
@@ -269,25 +271,49 @@
 
     /* Slogan */
     .slogan {
-      min-height: 520px;
-      display: flex;
+      position: relative;
+      isolation: isolate;
+      display: grid;
       align-items: center;
-      padding: 56px 0 68px;
-      color: #ffffff;
-      background:
-        linear-gradient(135deg, rgba(2, 18, 80, 0.96), rgba(38, 75, 146, 0.92));
+      padding: 48px 0 56px;
+      color: var(--text-dark);
+      background: transparent;
+    }
+
+    .slogan::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 100vw;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #ffffff 0%, var(--soft-blue-2) 54%, var(--soft-blue) 100%);
+      border-bottom: 1px solid var(--line);
     }
 
     .slogan-inner {
-      max-width: 980px;
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(320px, 0.82fr);
+      gap: 40px;
+      align-items: center;
     }
 
     .slogan h1 {
-      color: #ffffff;
+      color: var(--blue);
     }
 
     .slogan .lead {
-      color: rgba(255, 255, 255, 0.88);
+      color: var(--text-gray);
+    }
+
+    .hero-visual img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      border-radius: 28px;
     }
 
     .eyebrow {
@@ -295,20 +321,20 @@
       align-items: center;
       gap: 9px;
       padding: 8px 12px;
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.34);
+      color: var(--teal);
+      background: #ffffff;
+      border: 1px solid var(--line);
       border-radius: 999px;
-      font-size: 13px;
-      font-weight: 650;
+      font-size: 12px;
+      font-weight: 700;
     }
 
     .pulse {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--soft);
-      box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.16);
+      background: var(--action-red);
+      box-shadow: 0 0 0 6px rgba(232, 241, 250, 0.18);
     }
 
     .hero-actions {
@@ -489,8 +515,8 @@
 
     .footer-grid {
       display: grid;
-      grid-template-columns: 1.2fr repeat(3, 1fr);
-      gap: 22px;
+      grid-template-columns: 1.1fr repeat(3, minmax(0, 0.7fr));
+      gap: 24px;
     }
 
     .footer h4 {
@@ -532,9 +558,10 @@
 
       .slogan {
         min-height: auto;
-        padding: 44px 0 58px;
+        padding: 42px 0 52px;
       }
 
+      .slogan-inner,
       .process,
       .advantage-grid,
       .prep-grid,
@@ -554,7 +581,7 @@
 
     @media (max-width: 640px) {
       .page {
-        width: min(100% - 24px, 1160px);
+        width: min(100% - 24px, var(--container-max));
       }
 
       .section {
@@ -562,7 +589,7 @@
       }
 
       h1 {
-        font-size: clamp(38px, 12vw, 56px);
+        font-size: clamp(40px, 13vw, 56px);
       }
 
       .lead {
@@ -587,17 +614,17 @@
 <body>
   <header class="site-header">
     <div class="page nav">
-      <a class="brand" href="index.html#home" aria-label="brücke home">
+      <a class="brand" href="index.html" aria-label="brücke home">
         <span class="brand-mark" aria-hidden="true"></span>
         <span>brücke</span>
       </a>
 
       <!-- Navigation -->
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="index.html#home">Home</a>
+        <a href="index.html">Home</a>
         <a class="active" href="companies.html">For Companies</a>
         <a href="patients.html">For Patients</a>
-        <a href="resources.html">Resources &amp; Blog</a>
+        <a href="resources.html">News &amp; Blog</a>
         <a href="contact.html">Contact Us</a>
       </nav>
     </div>
@@ -607,15 +634,21 @@
     <!-- Slogan -->
     <section class="slogan">
       <div class="page slogan-inner">
-        <div class="eyebrow">
-          <span class="pulse" aria-hidden="true"></span>
-          <span>For Companies</span>
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="pulse" aria-hidden="true"></span>
+            <span>For Companies</span>
+          </div>
+          <h1>Clearer China registration paths.</h1>
+          <p class="lead">Brücke supports medical device teams with pathway review, technical documentation and practical coordination for China registration work.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="contact.html">Start a company inquiry</a>
+            <a class="btn btn-soft" href="#scope">View service scope</a>
+          </div>
         </div>
-        <h1>Clearer China registration paths.</h1>
-        <p class="lead">Brücke supports medical device teams with pathway review, technical documentation and practical coordination for China registration work.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="contact.html">Start a company inquiry</a>
-          <a class="btn btn-soft" href="#scope">View service scope</a>
+
+        <div class="hero-visual">
+          <img src="resources/consultant_comic.png" alt="Medical device registration consulting illustration" />
         </div>
       </div>
     </section>
@@ -794,7 +827,7 @@
   <footer class="footer">
     <div class="page footer-grid">
       <div>
-        <a class="brand" href="index.html#home">
+        <a class="brand" href="index.html">
           <span class="brand-mark" aria-hidden="true"></span>
           <span>brücke</span>
         </a>

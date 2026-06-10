@@ -6,34 +6,49 @@
   <title>brücke | Healthcare Access in China</title>
   <style>
     :root {
-      --bg-white: #FFFFFF;
-      --nav-bg: #FFFFFF;
-      --nav-text: #264B92;
-      --nav-text-active: #021250;
-      --nav-border: #E5E5E5;
-      --brand-blue: #264B92;
-      --deep-navy: #021250;
-      --action-red: #C92341;
-      --text-gray: #4D4D4D;
-      --text-dark: #1D1D1F;
-      --soft-blue: #E8F1FA;
-      --soft-blue-2: #F3F7FC;
-      --accent-gold: #F1BF00;
-      --success-green: #00B894;
-      --warning-cream: #FFF5D6;
-      --ink: var(--text-dark);
-      --muted: var(--text-gray);
-      --blue: var(--deep-navy);
-      --teal: var(--brand-blue);
-      --green: var(--soft-blue);
-      --mint: var(--action-red);
-      --soft: var(--soft-blue-2);
-      --warm: var(--bg-white);
-      --surface: rgba(255, 255, 255, 0.94);
-      --surface-solid: #ffffff;
-      --line: var(--nav-border);
-      --shadow: 0 16px 36px rgba(2, 18, 80, 0.08);
-      --radius: 24px;
+      --color-bg: #FFFFFF;
+      --color-bg-soft: #F3F7FC;
+      --color-bg-blue: #E8F1FA;
+      --color-primary: #264B92;
+      --color-primary-dark: #021250;
+      --color-primary-light: #E8F1FA;
+      --color-accent: #C92341;
+      --color-accent-dark: #A81C35;
+      --color-accent-light: #FCECEF;
+      --color-text-main: #1D1D1F;
+      --color-text-secondary: #4D4D4D;
+      --color-text-muted: #777777;
+      --color-text-inverse: #FFFFFF;
+      --color-border: #E5E5E5;
+      --color-border-soft: #EEF1F6;
+      --color-gold: #F1BF00;
+      --color-success: #00B894;
+
+      --text-xs: 12px;
+      --text-sm: 14px;
+      --text-base: 16px;
+      --text-md: 18px;
+      --text-lg: 20px;
+      --text-xl: 24px;
+      --text-2xl: 32px;
+      --text-3xl: 44px;
+      --text-4xl: 56px;
+
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 24px;
+      --space-6: 32px;
+      --space-7: 48px;
+      --space-8: 64px;
+      --space-9: 96px;
+      --space-10: 128px;
+
+      --container-max: 1160px;
+      --radius-card: 24px;
+      --radius-large: 28px;
+      --shadow-card: 0 16px 36px rgba(2, 18, 80, 0.08);
     }
 
     * {
@@ -46,9 +61,10 @@
 
     body {
       margin: 0;
-      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
-      color: var(--ink);
-      background: var(--bg-white);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--color-text-main);
+      background: var(--color-bg);
+      overflow-x: hidden;
     }
 
     a {
@@ -64,12 +80,12 @@
     }
 
     .page {
-      width: min(1160px, calc(100% - 32px));
+      width: min(var(--container-max), calc(100% - 48px));
       margin: 0 auto;
     }
 
     .section {
-      padding: 76px 0;
+      padding: var(--space-8) 0;
       scroll-margin-top: 92px;
     }
 
@@ -83,9 +99,9 @@
 
     .kicker {
       margin: 0 0 10px;
-      color: var(--teal);
-      font-size: 12px;
-      font-weight: 850;
+      color: var(--color-primary);
+      font-size: var(--text-xs);
+      font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
     }
@@ -100,30 +116,30 @@
     h1 {
       max-width: 720px;
       margin: 20px 0 22px;
-      color: var(--blue);
-      font-size: clamp(44px, 7vw, 82px);
-      line-height: 0.98;
+      color: var(--color-primary-dark);
+      font-size: clamp(42px, 5vw, 64px);
+      line-height: 1.02;
       letter-spacing: 0;
     }
 
     h2 {
       margin: 0;
-      color: var(--blue);
-      font-size: clamp(30px, 4vw, 48px);
+      color: var(--color-primary-dark);
+      font-size: clamp(28px, 4vw, 42px);
       line-height: 1.08;
       letter-spacing: 0;
     }
 
     h3 {
-      color: var(--blue);
+      color: var(--color-primary-dark);
       letter-spacing: 0;
     }
 
     .sub {
       max-width: 640px;
       margin: 12px 0 0;
-      color: var(--muted);
-      font-size: 16px;
+      color: var(--color-text-secondary);
+      font-size: var(--text-base);
       line-height: 1.75;
     }
 
@@ -136,7 +152,7 @@
       border: 1px solid transparent;
       border-radius: 999px;
       cursor: pointer;
-      font-weight: 820;
+      font-weight: 700;
       transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
     }
 
@@ -155,19 +171,29 @@
 
     .btn-primary {
       color: #ffffff;
-      background: var(--action-red);
+      background: var(--color-accent);
       box-shadow: 0 14px 28px rgba(201, 35, 65, 0.22);
     }
 
-    .btn-soft {
-      color: var(--blue);
-      background: rgba(255, 255, 255, 0.76);
-      border-color: var(--line);
+    .btn-secondary {
+      color: var(--color-primary-dark);
+      background: var(--color-bg);
+      border-color: var(--color-border);
     }
 
-    .btn-soft:hover {
+    .btn-secondary:hover {
       border-color: rgba(38, 75, 146, 0.28);
       box-shadow: 0 12px 26px rgba(2, 18, 80, 0.08);
+    }
+
+    .btn-service {
+      color: #ffffff;
+      background: var(--color-primary);
+      box-shadow: 0 12px 26px rgba(38, 75, 146, 0.18);
+    }
+
+    .btn-service:hover {
+      background: var(--color-primary-dark);
     }
 
     /* Header */
@@ -175,9 +201,9 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
-      background: var(--nav-bg);
-      border-bottom: 1px solid var(--nav-border);
+      font-family: inherit;
+      background: var(--color-bg);
+      border-bottom: 1px solid var(--color-border);
       backdrop-filter: blur(18px);
     }
 
@@ -193,9 +219,9 @@
       display: inline-flex;
       align-items: center;
       gap: 12px;
-      color: var(--brand-blue);
+      color: var(--color-primary);
       font-size: 25px;
-      font-weight: 900;
+      font-weight: 800;
       line-height: 1;
     }
 
@@ -205,7 +231,7 @@
       height: 38px;
       flex: 0 0 38px;
       border-radius: 14px;
-      background: linear-gradient(135deg, var(--deep-navy), var(--brand-blue));
+      background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
       box-shadow: none;
     }
 
@@ -235,9 +261,9 @@
       display: flex;
       align-items: center;
       gap: 18px;
-      color: var(--nav-text);
-      font-size: 14px;
-      font-weight: 720;
+      color: var(--color-primary);
+      font-size: var(--text-sm);
+      font-weight: 600;
       line-height: 1;
     }
 
@@ -248,18 +274,37 @@
 
     .nav-links a:hover,
     .nav-links a.active {
-      color: var(--nav-text-active);
-      border-color: var(--action-red);
+      color: var(--color-primary-dark);
+      border-color: var(--color-accent);
     }
 
     /* Hero */
     .hero {
-      min-height: calc(100vh - 76px);
+      position: relative;
+      isolation: isolate;
+      min-height: min(720px, calc(100vh - 100px));
       display: grid;
-      grid-template-columns: minmax(0, 1.02fr) minmax(320px, 0.98fr);
-      gap: 42px;
+      grid-template-columns: minmax(0, 0.82fr) minmax(520px, 1.18fr);
+      gap: 44px;
       align-items: center;
-      padding: 48px 0 72px;
+      margin: 0 auto;
+      padding: 48px 0 64px;
+      border: 0;
+      background: transparent;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 100vw;
+      transform: translateX(-50%);
+      background:
+        linear-gradient(135deg, #ffffff 0%, var(--color-bg-soft) 54%, var(--color-bg-blue) 100%);
+      border-bottom: 1px solid var(--color-border-soft);
     }
 
     .hero-copy {
@@ -271,288 +316,266 @@
       align-items: center;
       gap: 9px;
       padding: 8px 12px;
-      color: var(--teal);
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid var(--line);
+      color: var(--color-primary);
+      background: var(--color-bg);
+      border: 1px solid var(--color-border-soft);
       border-radius: 999px;
-      font-size: 13px;
-      font-weight: 850;
+      font-size: var(--text-xs);
+      font-weight: 700;
     }
 
     .pulse {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--green);
+      background: var(--color-accent);
       box-shadow: 0 0 0 6px rgba(232, 241, 250, 0.18);
     }
 
     .lead {
       max-width: 650px;
       margin: 0;
-      color: var(--text-gray);
-      font-size: 19px;
+      color: var(--color-text-secondary);
+      font-size: var(--text-md);
       line-height: 1.72;
     }
 
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 30px;
-    }
-
-    .assistant-card {
-      position: relative;
-      max-width: 455px;
-      margin-left: auto;
-      padding: 18px;
-      border: 1px solid rgba(255, 255, 255, 0.76);
-      border-radius: 34px;
-      background: rgba(255, 255, 255, 0.58);
-      box-shadow: var(--shadow);
-    }
-
-    .assistant-top {
-      min-height: 210px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 24px;
-      color: #ffffff;
-      border-radius: 26px;
-      background:
-        linear-gradient(135deg, rgba(2, 18, 80, 0.92), rgba(38, 75, 146, 0.78)),
-        url("https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=1200&q=80");
-      background-position: center;
-      background-size: cover;
-    }
-
-    .assistant-top small {
-      font-weight: 850;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      opacity: 0.88;
-    }
-
-    .assistant-top h2 {
-      margin-top: 10px;
-      color: #ffffff;
-      font-size: 29px;
-      line-height: 1.12;
-    }
-
-    .hub-note {
-      margin: 14px 4px 0;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.55;
-    }
-
-    .route-list {
+    .hero-entry-grid {
       display: grid;
-      gap: 12px;
-      padding: 14px 0 0;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
     }
 
-    .route-card {
+    .hero-service-card {
       display: grid;
-      grid-template-columns: 42px 1fr auto;
-      gap: 12px;
-      align-items: center;
-      padding: 14px;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.86);
+      grid-template-rows: auto 1fr;
+      overflow: hidden;
+      border: 1px solid var(--color-border-soft);
+      border-radius: var(--radius-large);
+      background: var(--color-bg);
+      box-shadow: var(--shadow-card);
       transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
 
-    .route-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(38, 75, 146, 0.28);
-      box-shadow: 0 12px 26px rgba(2, 18, 80, 0.08);
+    .hero-service-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(38, 75, 146, 0.26);
+      box-shadow: 0 20px 44px rgba(2, 18, 80, 0.10);
     }
 
-    .route-dot {
-      width: 42px;
-      height: 42px;
-      display: grid;
-      place-items: center;
-      color: var(--blue);
-      background: var(--soft);
-      border-radius: 14px;
-      font-weight: 900;
+    .hero-service-image {
+      position: relative;
+      aspect-ratio: 3 / 2;
+      background: var(--color-bg-blue);
+      overflow: hidden;
     }
 
-    .route-card:first-child .route-dot {
-      color: #ffffff;
-      background: var(--teal);
+    .hero-service-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
-    .route-card h3 {
-      margin: 0 0 4px;
-      font-size: 15px;
+    .hero-service-body {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: var(--space-5);
     }
 
-    .route-card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.45;
+    .hero-service-body h2 {
+      font-size: clamp(var(--text-lg), 2.2vw, 28px);
+      line-height: 1.15;
     }
 
-    .route-arrow {
-      width: 30px;
-      height: 30px;
-      display: grid;
-      place-items: center;
-      color: #ffffff;
-      background: var(--blue);
-      border-radius: 50%;
-      font-weight: 900;
+    .hero-service-subtitle {
+      margin: 10px 0 0;
+      color: var(--color-primary);
+      font-size: var(--text-sm);
+      font-weight: 700;
     }
 
-    /* Services */
-    .service-grid {
+    .hero-service-body p {
+      margin: 16px 0 24px;
+      color: var(--color-text-secondary);
+      font-size: var(--text-sm);
+      line-height: 1.62;
+    }
+
+    .hero-service-body .btn {
+      margin-top: auto;
+      min-height: 44px;
+      padding: 0 16px;
+      font-size: var(--text-sm);
+    }
+
+    /* Pathways */
+    .pathway-section {
+      padding: 60px 0;
+      background: var(--color-bg);
+      border-bottom: 1px solid var(--color-border-soft);
+    }
+
+    .pathway-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 18px;
     }
 
-    .service-card {
-      position: relative;
-      overflow: hidden;
-      min-height: 430px;
-      padding: 28px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--surface);
-      box-shadow: 0 14px 34px rgba(2, 18, 80, 0.07);
-      scroll-margin-top: 96px;
+    .pathway-section .sub {
+      max-width: 820px;
     }
 
-    .service-card::after {
-      content: "";
-      position: absolute;
-      right: 24px;
-      bottom: 24px;
-      width: 112px;
-      height: 58px;
-      border: 2px solid rgba(38, 75, 146, 0.24);
-      border-bottom: 0;
-      border-radius: 120px 120px 0 0;
+    .pathway-card {
+      padding: 24px;
+      border: 1px solid var(--color-border-soft);
+      border-radius: var(--radius-card);
+      background: #ffffff;
+      box-shadow: 0 12px 28px rgba(2, 18, 80, 0.06);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .tag {
+    .pathway-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 36px rgba(2, 18, 80, 0.09);
+    }
+
+    .pathway-label,
+    .resource-category {
       display: inline-flex;
       align-items: center;
       padding: 8px 12px;
-      color: var(--blue);
-      background: rgba(243, 247, 252, 0.72);
       border-radius: 999px;
+      color: var(--color-primary);
+      background: var(--color-bg-blue);
       font-size: 12px;
-      font-weight: 850;
+      font-weight: 700;
     }
 
-    .tag.blue {
-      color: #ffffff;
-      background: var(--teal);
+    .pathway-card h3 {
+      margin: 18px 0 10px;
+      font-size: var(--text-xl);
     }
 
-    .service-card h3 {
-      max-width: 480px;
-      margin: 18px 0 12px;
-      font-size: 27px;
-      line-height: 1.16;
-    }
-
-    .service-card p {
-      max-width: 560px;
+    .pathway-card p {
       margin: 0;
-      color: var(--muted);
-      line-height: 1.7;
+      color: var(--color-text-secondary);
+      line-height: 1.75;
     }
 
-    .feature-list {
-      position: relative;
-      z-index: 1;
+    /* Why */
+    .why-section {
+      padding: 56px 0;
+      background: var(--color-bg-soft);
+      border-top: 1px solid var(--color-border-soft);
+      border-bottom: 1px solid var(--color-border-soft);
+    }
+
+    .why-header {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 24px;
-      padding: 0;
-      list-style: none;
+      grid-template-columns: minmax(0, 1.1fr) minmax(240px, 0.55fr);
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 24px;
     }
 
-    .feature-list li {
-      padding: 11px 12px;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.68);
-      color: var(--text-gray);
-      font-size: 13px;
-      font-weight: 720;
-      line-height: 1.35;
+    .why-section h2 {
+      color: var(--color-primary-dark);
     }
 
-    /* How it works */
-    .flow-grid {
+    .why-section .kicker {
+      color: var(--color-primary);
+    }
+
+    .why-section p {
+      color: var(--color-text-secondary);
+      font-size: var(--text-base);
+      line-height: 1.72;
+    }
+
+    .why-points {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 18px;
     }
 
-    .flow-card {
-      padding: 26px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: rgba(255, 255, 255, 0.76);
-      box-shadow: var(--shadow);
+    .why-image {
+      overflow: hidden;
+      border: 1px solid var(--color-border-soft);
+      border-radius: var(--radius-card);
+      background: #ffffff;
+      box-shadow: 0 12px 28px rgba(2, 18, 80, 0.06);
     }
 
-    .flow-card h3 {
-      margin: 12px 0 18px;
-      font-size: 24px;
+    .why-image img {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      display: block;
     }
 
-    .steps {
-      display: grid;
-      gap: 12px;
+    .why-point {
+      padding: 22px;
+      border: 1px solid var(--color-border-soft);
+      border-radius: var(--radius-card);
+      background: #ffffff;
+      box-shadow: 0 12px 28px rgba(2, 18, 80, 0.06);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .step {
-      display: grid;
-      grid-template-columns: 46px 1fr;
-      gap: 12px;
-      padding: 14px;
-      border: 1px solid rgba(2, 18, 80, 0.10);
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.70);
+    .why-point:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 36px rgba(2, 18, 80, 0.09);
     }
 
-    .num {
-      width: 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
-      color: var(--blue);
-      background: var(--soft);
-      border-radius: 50%;
-      font-size: 13px;
-      font-weight: 900;
+    .why-point h3 {
+      margin: 0 0 10px;
+      font-size: var(--text-lg);
     }
 
-    .step h4 {
-      margin: 0 0 4px;
-      color: var(--blue);
-      font-size: 15px;
-    }
-
-    .step p {
+    .why-point p {
       margin: 0;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.55;
+      color: var(--color-text-secondary);
+      font-size: var(--text-sm);
+      line-height: 1.62;
+    }
+
+    /* Resources */
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .resource-card {
+      padding: 24px;
+      border: 1px solid var(--color-border-soft);
+      border-radius: var(--radius-card);
+      background: #ffffff;
+      box-shadow: 0 12px 28px rgba(2, 18, 80, 0.06);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .resource-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 36px rgba(2, 18, 80, 0.09);
+    }
+
+    .resource-card h3 {
+      margin: 16px 0 10px;
+      font-size: 21px;
+      line-height: 1.25;
+    }
+
+    .resource-card p {
+      margin: 0;
+      color: var(--color-text-secondary);
+      line-height: 1.68;
+    }
+
+    .resource-actions {
+      margin-top: 28px;
     }
 
     /* Footer */
@@ -560,7 +583,7 @@
       margin-top: 42px;
       padding: 42px 0 56px;
       color: rgba(255, 255, 255, 0.74);
-      background: var(--deep-navy);
+      background: var(--color-primary-dark);
       border-top: 0;
     }
 
@@ -614,31 +637,33 @@
 
       .hero {
         grid-template-columns: 1fr;
-      }
-
-      .hero {
         min-height: auto;
-        padding-top: 34px;
+        padding: var(--space-6);
       }
 
-      .assistant-card {
-        margin: 0 auto;
-      }
-
-      .service-grid,
-      .flow-grid,
+      .hero-entry-grid,
+      .pathway-grid,
+      .resource-grid,
       .footer-grid {
         grid-template-columns: 1fr;
+      }
+
+      .why-header {
+        grid-template-columns: 1fr;
+      }
+
+      .why-points {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
     @media (max-width: 640px) {
       .page {
-        width: min(100% - 24px, 1160px);
+        width: min(100% - 24px, var(--container-max));
       }
 
       .section {
-        padding: 54px 0;
+        padding: var(--space-8) 0;
       }
 
       .section-head {
@@ -650,28 +675,22 @@
       }
 
       h1 {
-        font-size: clamp(40px, 13vw, 58px);
+        font-size: clamp(42px, 12vw, 56px);
       }
 
       .lead {
-        font-size: 17px;
+        font-size: var(--text-base);
       }
 
-      .feature-list {
+      .hero-service-body,
+      .pathway-card,
+      .why-point,
+      .resource-card {
+        padding: var(--space-5);
+      }
+
+      .why-points {
         grid-template-columns: 1fr;
-      }
-
-      .service-card,
-      .flow-card {
-        padding: 22px;
-      }
-
-      .route-card {
-        grid-template-columns: 40px 1fr;
-      }
-
-      .route-arrow {
-        display: none;
       }
     }
   </style>
@@ -679,157 +698,167 @@
 <body>
   <header class="site-header">
     <div class="page nav">
-      <a class="brand" href="index.html#home" aria-label="brücke home">
+      <a class="brand" href="index.html" aria-label="brücke home">
         <span class="brand-mark" aria-hidden="true"></span>
         <span>brücke</span>
       </a>
 
       <!-- Navigation -->
       <nav class="nav-links" aria-label="Primary navigation">
-        <a class="active" href="index.html#home">Home</a>
+        <a class="active" href="index.html">Home</a>
         <a href="companies.html">For Companies</a>
         <a href="patients.html">For Patients</a>
-        <a href="resources.html">Resources &amp; Blog</a>
+        <a href="resources.html">News &amp; Blog</a>
         <a href="contact.html">Contact Us</a>
       </nav>
     </div>
   </header>
 
-  <main id="home" class="page">
+  <main id="home">
     <!-- Hero -->
-    <section class="hero">
+    <section class="hero page">
       <div class="hero-copy">
         <div class="eyebrow">
           <span class="pulse" aria-hidden="true"></span>
-          <span>Brand home for China healthcare access</span>
+          <span>Bridge across healthcare markets and care access</span>
         </div>
         <h1>A bridge into China healthcare.</h1>
         <p class="lead">
-          Brücke is a modern healthcare access platform connecting international patients, medical device companies and China-based clinical or regulatory resources through structured communication.
+          We support medical device companies entering selected Asian healthcare markets, and help international patients access medical care in China.
         </p>
 
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="contact.html">Start an inquiry</a>
-        </div>
-
       </div>
 
-      <aside class="assistant-card" aria-label="Business landing page entry points">
-        <div class="assistant-top">
-          <small>Two independent landing pages</small>
-          <h2>Start with the pathway that fits your need.</h2>
-        </div>
-        <p class="hub-note">Whether you are preparing a product registration route or planning medical care in China, we help organize the next step with clarity and professionalism.</p>
-        <div class="route-list">
-          <a class="route-card" href="companies.html">
-            <span class="route-dot">C</span>
-            <span>
-              <h3>For Companies</h3>
-              <p>Medical device registration consulting, pathway review and dossier support.</p>
-            </span>
-            <span class="route-arrow">›</span>
-          </a>
-          <a class="route-card" href="patients.html">
-            <span class="route-dot">P</span>
-            <span>
-              <h3>For Patients</h3>
-              <p>Hospital matching, medical record translation and visit coordination in China.</p>
-            </span>
-            <span class="route-arrow">›</span>
-          </a>
-        </div>
-      </aside>
-    </section>
-
-    <!-- Services -->
-    <section id="services" class="section">
-      <div class="section-head">
-        <div>
-          <p class="kicker">Services</p>
-          <h2>Two audiences, one bridge.</h2>
-          <p class="sub">Professional enough for registration teams, warm enough for families making difficult healthcare decisions across borders.</p>
-        </div>
-      </div>
-
-      <div class="service-grid">
-        <article class="service-card" id="companies">
-          <span class="tag blue">For Companies</span>
-          <h3>Medical Device Registration Consulting</h3>
-          <p>We support medical device teams with a structured review of China registration routes, documentation needs, testing coordination and practical submission planning.</p>
-          <ul class="feature-list">
-            <li>Product classification</li>
-            <li>Registration pathway review</li>
-            <li>Technical documentation</li>
-            <li>Product technical requirements</li>
-            <li>Registration testing support</li>
-            <li>Clinical evaluation strategy</li>
-            <li>Submission dossier preparation</li>
-            <li>Supplement response support</li>
-          </ul>
-        </article>
-
-        <article class="service-card" id="patients">
-          <span class="tag">For Patients</span>
-          <h3>International Patient Services in China</h3>
-          <p>We help patients and families organize medical information, communicate clearly and coordinate a practical route for hospital visits or remote consultation in China.</p>
-          <ul class="feature-list">
-            <li>Hospital and doctor matching</li>
-            <li>Medical record review and translation</li>
-            <li>Appointment coordination</li>
-            <li>Travel and hospital visit planning</li>
-            <li>Companion and interpretation support</li>
-            <li>Follow-up communication</li>
-            <li>Remote consultation coordination</li>
-            <li>Family communication support</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- How it works -->
-    <section id="flow" class="section">
-      <div class="section-head">
-        <div>
-          <p class="kicker">How it works</p>
-          <h2>Lightweight process, clear next step.</h2>
-          <p class="sub">The first goal is not to overwhelm people with a full process. It is to help them understand what to prepare and what happens next.</p>
-        </div>
-      </div>
-
-      <div class="flow-grid">
-        <article class="flow-card">
-          <span class="tag blue">For Companies</span>
-          <h3>Registration pathway flow</h3>
-          <div class="steps">
-            <div class="step"><span class="num">01</span><div><h4>Understand product</h4><p>Collect product profile, intended use, existing certificates and target timeline.</p></div></div>
-            <div class="step"><span class="num">02</span><div><h4>Define regulatory pathway</h4><p>Review classification, registration route and key evidence requirements.</p></div></div>
-            <div class="step"><span class="num">03</span><div><h4>Prepare documents</h4><p>Organize technical files, requirements, reports and submission structure.</p></div></div>
-            <div class="step"><span class="num">04</span><div><h4>Support testing and submission</h4><p>Coordinate registration testing, dossier checks and communication planning.</p></div></div>
-            <div class="step"><span class="num">05</span><div><h4>Follow-up and supplement response</h4><p>Support practical responses to review questions and document gaps.</p></div></div>
+      <div class="hero-entry-grid" aria-label="Business entry points">
+        <article class="hero-service-card">
+          <div class="hero-service-image">
+            <img src="resources/consultant_comic.png" alt="Medical device registration consulting illustration" />
+          </div>
+          <div class="hero-service-body">
+            <h2>Medical Device Registration Consulting</h2>
+            <div class="hero-service-subtitle">FDA · NMPA · India · Southeast Asia</div>
+            <p>Regulatory support for FDA, NMPA, India and Southeast Asian markets.</p>
+            <a class="btn btn-service" href="companies.html">Explore regulatory services</a>
           </div>
         </article>
 
-        <article class="flow-card">
-          <span class="tag">For Patients</span>
-          <h3>Patient support flow</h3>
-          <div class="steps">
-            <div class="step"><span class="num">01</span><div><h4>Submit medical records</h4><p>Share diagnosis, reports, images, treatment history and questions.</p></div></div>
-            <div class="step"><span class="num">02</span><div><h4>Initial case review</h4><p>Organize materials and clarify the type of specialist or hospital service needed.</p></div></div>
-            <div class="step"><span class="num">03</span><div><h4>Match hospital or doctor</h4><p>Identify suitable care options and communication route based on the case.</p></div></div>
-            <div class="step"><span class="num">04</span><div><h4>Confirm visit plan</h4><p>Coordinate appointment timing, translation needs and travel considerations.</p></div></div>
-            <div class="step"><span class="num">05</span><div><h4>Visit support and follow-up</h4><p>Assist with communication, records and post-visit next steps.</p></div></div>
+        <article class="hero-service-card">
+          <div class="hero-service-image">
+            <img src="resources/medic_travelling_comic.png" alt="International patient medical travel support illustration" />
+          </div>
+          <div class="hero-service-body">
+            <h2>Medical Travel Support in China</h2>
+            <div class="hero-service-subtitle">Hospital matching · Translation · Visit coordination</div>
+            <p>Patient support for hospital matching, translation and visit coordination in China.</p>
+            <a class="btn btn-service" href="patients.html">Plan a medical visit</a>
           </div>
         </article>
       </div>
     </section>
 
+    <!-- Two Pathways -->
+    <section class="pathway-section">
+      <div class="page">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Two pathways</p>
+            <h2>Two pathways, one bridge.</h2>
+            <p class="sub">Cross-border healthcare is difficult because regulation, documentation, language and clinical communication often move separately. brücke helps bring these parts into one clearer path.</p>
+          </div>
+        </div>
+
+        <div class="pathway-grid">
+          <article class="pathway-card">
+            <span class="pathway-label">For companies</span>
+            <h3>Market access clarity</h3>
+            <p>Clarify market access requirements and prepare registration materials with a structured workflow.</p>
+          </article>
+
+          <article class="pathway-card">
+            <span class="pathway-label">For patients</span>
+            <h3>Medical visit coordination</h3>
+            <p>Organize medical information and communication before, during and after a medical visit in China.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose brücke -->
+    <section class="why-section">
+      <div class="page">
+        <div class="why-header">
+          <div>
+            <p class="kicker">Why brücke</p>
+            <h2>Why choose brücke</h2>
+            <p>We help companies and patients move through cross-border healthcare with clearer documentation, communication and coordination.</p>
+          </div>
+          <div class="why-image">
+            <img src="resources/choose_us_comic.png" alt="People coordinating cross-border healthcare services" />
+          </div>
+        </div>
+
+        <div class="why-points" aria-label="Advantages">
+          <div class="why-point">
+            <h3>Regulatory clarity</h3>
+            <p>Support for understanding market access routes and documentation requirements.</p>
+          </div>
+          <div class="why-point">
+            <h3>Bilingual communication</h3>
+            <p>Medical and technical communication across languages and healthcare systems.</p>
+          </div>
+          <div class="why-point">
+            <h3>Clinical coordination</h3>
+            <p>Structured coordination with hospitals, specialists and care providers.</p>
+          </div>
+          <div class="why-point">
+            <h3>Structured documentation</h3>
+            <p>Clear preparation of records, materials and submission-related documents.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- News & Blog -->
+    <section class="section page">
+      <div class="section-head">
+        <div>
+          <p class="kicker">News</p>
+          <h2>News &amp; Blog</h2>
+          <p class="sub">Practical notes on medical device regulation, China healthcare access and cross-border medical communication.</p>
+        </div>
+      </div>
+
+      <div class="resource-grid">
+        <article class="resource-card">
+          <span class="resource-category">Medical Device Regulation</span>
+          <h3>FDA, NMPA and Asian market access pathways</h3>
+          <p>A practical guide for medical device companies preparing for cross-border registration.</p>
+        </article>
+
+        <article class="resource-card">
+          <span class="resource-category">Patient Guide</span>
+          <h3>Preparing for medical care in China</h3>
+          <p>Key things international patients should prepare before seeking medical care in China.</p>
+        </article>
+
+        <article class="resource-card">
+          <span class="resource-category">Healthcare Communication</span>
+          <h3>Bridging hospitals, companies and international patients</h3>
+          <p>Notes on language, documentation and coordination in cross-border healthcare projects.</p>
+        </article>
+      </div>
+
+      <div class="resource-actions">
+        <a class="btn btn-secondary" href="resources.html">View all resources</a>
+      </div>
+    </section>
   </main>
 
   <!-- Footer -->
   <footer class="footer">
     <div class="page footer-grid">
       <div>
-        <a class="brand" href="#home">
+        <a class="brand" href="index.html">
           <span class="brand-mark" aria-hidden="true"></span>
           <span>brücke</span>
         </a>
