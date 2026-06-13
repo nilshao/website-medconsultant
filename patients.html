@@ -341,59 +341,86 @@
       margin-bottom: 30px;
     }
 
-    .service-list {
+    .journey-grid {
       display: grid;
-      border-top: 1px solid var(--line);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 30px;
     }
 
-    .service-row {
-      display: grid;
-      grid-template-columns: minmax(220px, 0.38fr) minmax(0, 1fr);
-      gap: 24px;
-      padding: 28px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .service-row p {
-      color: var(--muted);
-      line-height: 1.8;
-    }
-
-    .process {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 1px;
-      margin-top: 34px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.34);
+    .journey-card {
+      padding: 26px;
+      border: 1px solid var(--line);
       border-radius: var(--radius);
-      background: rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.78);
+      box-shadow: 0 14px 34px rgba(2, 18, 80, 0.07);
     }
 
-    .step {
-      min-height: 235px;
-      padding: 22px;
-      background: rgba(255, 255, 255, 0.10);
+    .journey-card h3 {
+      margin-bottom: 16px;
+      font-size: 22px;
     }
 
-    .step span {
+    .journey-card ol {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding-left: 21px;
+    }
+
+    .journey-card li {
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .hospital-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(320px, 1.08fr);
+      gap: 34px;
+      align-items: center;
+      margin-top: 30px;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: calc(var(--radius) + 4px);
+      background: rgba(255, 255, 255, 0.78);
+      box-shadow: 0 14px 34px rgba(2, 18, 80, 0.07);
+    }
+
+    .hospital-panel img {
+      width: 100%;
       display: block;
-      margin-bottom: 58px;
-      font-size: 13px;
-      font-weight: 720;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.72);
+      border-radius: 22px;
     }
 
-    .step h3 {
-      margin-bottom: 10px;
-      font-size: 20px;
+    .hospital-panel p {
+      color: var(--muted);
+      line-height: 1.75;
     }
 
-    .step p {
-      font-size: 14px;
-      line-height: 1.7;
+    .hospital-facts {
+      display: grid;
+      gap: 10px;
+      margin: 16px 0 20px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .hospital-facts li {
+      position: relative;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .hospital-facts li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.72em;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--color-brand);
     }
 
     .card-grid {
@@ -511,19 +538,12 @@
 
       .split,
       .patient-hero-inner,
-      .process,
+      .journey-grid,
+      .hospital-panel,
       .card-grid,
       .cta-panel,
       .footer-grid {
         grid-template-columns: 1fr;
-      }
-
-      .step {
-        min-height: auto;
-      }
-
-      .step span {
-        margin-bottom: 34px;
       }
     }
 
@@ -548,12 +568,8 @@
         font-size: 17px;
       }
 
-      .service-row {
-        grid-template-columns: 1fr;
-        gap: 10px;
-        padding: 24px 0;
-      }
-
+      .journey-card,
+      .hospital-panel,
       .content-card,
       .note-card,
       .cta-panel {
@@ -602,155 +618,122 @@
       </div>
     </section>
 
-    <!-- Patient Context -->
-    <section class="section band band-deep">
-      <div class="page split">
-        <div>
-          <p class="kicker">Patient Access</p>
-          <h2>Care decisions are easier when the case is organized first.</h2>
-        </div>
-        <div>
-          <p class="sub">Patients often arrive with scattered reports, imaging files, treatment history, language barriers and uncertainty about which department or doctor to contact. We help turn that information into a clearer communication package before appointments, remote consultation or travel planning.</p>
-          <p class="sub">Our service supports planning and communication. It does not replace medical diagnosis, emergency care or hospital decision-making.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Service Scope -->
+    <!-- Why China -->
     <section class="section band band-soft">
       <div class="page">
         <div class="section-head">
-          <p class="kicker">How We Help</p>
-          <h2>From medical records to a practical hospital communication route.</h2>
-          <p class="sub">The service can support a remote consultation, an in-person hospital visit or follow-up communication after treatment in China.</p>
+          <p class="kicker">Why Consider China</p>
+          <h2>Compare cost, waiting time and care access before choosing a route.</h2>
+          <p class="sub">For planned medical visits, patients often want a practical comparison before making travel decisions. We help organize the questions around check-up scope, appointment timing and hospital access.</p>
         </div>
 
-        <div class="service-list">
-          <article class="service-row">
-            <h3>Medical record organization</h3>
-            <p>Collect diagnosis, reports, images, medication history and treatment timeline into a format that is easier for hospital teams to review.</p>
+        <div class="card-grid">
+          <article class="content-card">
+            <h3>Check-up project cost</h3>
+            <p>China can be easier to compare when check-up items are listed as clear packages. We help patients understand what is included before comparing prices.</p>
           </article>
-          <article class="service-row">
-            <h3>Translation and case summary</h3>
-            <p>Translate key materials and prepare concise case summaries so the main medical question is not lost across language boundaries.</p>
+          <article class="content-card">
+            <h3>Waiting-time comparison</h3>
+            <p>Waiting time varies by country, hospital and department. We help clarify realistic appointment, imaging and follow-up windows before travel plans are fixed.</p>
           </article>
-          <article class="service-row">
-            <h3>Hospital and doctor matching</h3>
-            <p>Identify suitable hospital departments or doctor communication routes based on the condition, records and appointment needs.</p>
-          </article>
-          <article class="service-row">
-            <h3>Appointment coordination</h3>
-            <p>Support appointment timing, required materials, communication with hospital contacts and remote consultation arrangements when suitable.</p>
-          </article>
-          <article class="service-row">
-            <h3>Travel and visit planning</h3>
-            <p>Help organize visit schedules, hospital navigation, interpreter needs and companion support during the hospital visit.</p>
-          </article>
-          <article class="service-row">
-            <h3>Follow-up communication</h3>
-            <p>Support post-visit record organization, next-step questions and communication with the care team after the appointment.</p>
+          <article class="content-card">
+            <h3>Access preparation</h3>
+            <p>Coming to China for care works better when the department, records, payment setup, travel documents and medical question are prepared early.</p>
           </article>
         </div>
+
+        <p class="note-card">Cost and waiting-time comparisons are indicative only. Final fees, appointment availability and care plans depend on the hospital, department and patient case.</p>
       </div>
     </section>
 
-    <!-- Process -->
-    <section class="section band band-deep">
-      <div class="page">
-        <p class="kicker">Working Flow</p>
-        <h2>A calm route from first message to next medical step.</h2>
-        <div class="process" aria-label="Patient support process">
-          <article class="step">
-            <span>01</span>
-            <h3>Share</h3>
-            <p>Send diagnosis, reports, images, treatment history and main questions.</p>
-          </article>
-          <article class="step">
-            <span>02</span>
-            <h3>Organize</h3>
-            <p>We sort records, translate key materials and clarify the care objective.</p>
-          </article>
-          <article class="step">
-            <span>03</span>
-            <h3>Match</h3>
-            <p>We review suitable hospital departments, doctor routes or remote consultation options.</p>
-          </article>
-          <article class="step">
-            <span>04</span>
-            <h3>Coordinate</h3>
-            <p>We help arrange timing, materials, interpretation and visit planning.</p>
-          </article>
-          <article class="step">
-            <span>05</span>
-            <h3>Follow Up</h3>
-            <p>We help organize records and next questions after the consultation or visit.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Use Cases -->
+    <!-- Patient Journey -->
     <section class="section band">
       <div class="page">
         <div class="section-head">
-          <p class="kicker">Common Situations</p>
-          <h2>When patient support can be useful.</h2>
+          <p class="kicker">Care Pathway</p>
+          <h2>Patient journey and brücke support.</h2>
+          <p class="sub">A simple view of what patients usually need to do, and where brücke helps organize the process.</p>
         </div>
 
-        <div class="card-grid">
-          <article class="content-card">
-            <h3>Remote consultation</h3>
-            <p>For patients who want an initial discussion with a China-based care route before deciding whether to travel.</p>
+        <div class="journey-grid">
+          <article class="journey-card">
+            <h3>Patient journey</h3>
+            <ol>
+              <li>Submit basic medical information</li>
+              <li>Share medical records</li>
+              <li>Receive preliminary hospital direction</li>
+              <li>Confirm hospital or department options</li>
+              <li>Prepare travel and appointment documents</li>
+              <li>Visit hospital in China</li>
+              <li>Follow-up communication after return</li>
+            </ol>
           </article>
-          <article class="content-card">
-            <h3>Planned hospital visit</h3>
-            <p>For families preparing appointment timing, medical documents, translation and hospital visit logistics.</p>
-          </article>
-          <article class="content-card">
-            <h3>Second pathway review</h3>
-            <p>For patients who want help organizing records and questions before discussing possible next steps with a specialist.</p>
+          <article class="journey-card">
+            <h3>How brücke supports</h3>
+            <ol>
+              <li>Case intake</li>
+              <li>Record organization</li>
+              <li>Translation preparation</li>
+              <li>Hospital communication</li>
+              <li>Appointment coordination</li>
+              <li>Visit preparation</li>
+              <li>Follow-up document support</li>
+            </ol>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Preparation -->
+    <!-- China Visit Tips -->
     <section id="prepare" class="section band band-soft">
       <div class="page">
         <div class="section-head">
-          <p class="kicker">Before We Start</p>
-          <h2>Helpful materials for the first case review.</h2>
-          <p class="sub">You do not need a perfect file set to begin. A few core materials can help us understand the situation and suggest the next practical communication step.</p>
+          <p class="kicker">China Visit Tips</p>
+          <h2>A few practical items to prepare early.</h2>
+          <p class="sub">This is only a light reminder list. In actual patient coordination, brücke can prepare a more detailed offline patient pack covering the steps from first contact to post-return follow-up.</p>
         </div>
 
         <div class="card-grid">
           <article class="content-card">
-            <h3>Medical basics</h3>
-            <ul>
-              <li>Diagnosis or suspected condition</li>
-              <li>Main symptoms and timeline</li>
-              <li>Current treatment plan</li>
-              <li>Medication list</li>
-            </ul>
+            <h3>Mobile payment</h3>
+            <p>Many services in China rely on mobile payment. Prepare payment options early and confirm what may work for hospital and local expenses.</p>
           </article>
           <article class="content-card">
-            <h3>Records and images</h3>
-            <ul>
-              <li>Lab reports</li>
-              <li>Imaging reports and files</li>
-              <li>Operation or pathology notes</li>
-              <li>Discharge summaries</li>
-            </ul>
+            <h3>SIM or eSIM</h3>
+            <p>Stable mobile data helps with maps, translation, messaging and appointment coordination. Check phone compatibility before departure.</p>
           </article>
           <article class="content-card">
-            <h3>Planning details</h3>
-            <ul>
-              <li>Main medical questions</li>
-              <li>Preferred language</li>
-              <li>Remote or in-person preference</li>
-              <li>Target travel window if any</li>
-            </ul>
+            <h3>Visa and itinerary</h3>
+            <p>Visa requirements and travel documents should be checked early. Keep appointment timing, accommodation and hospital location aligned.</p>
           </article>
+        </div>
+
+        <p class="note-card">The offline patient pack can include a contact timeline, record checklist, hospital visit checklist, translation notes, payment reminders, transport notes and post-visit follow-up steps.</p>
+      </div>
+    </section>
+
+    <!-- Hospital Reference -->
+    <section class="section band">
+      <div class="page">
+        <div class="section-head">
+          <p class="kicker">Hospital Reference</p>
+          <h2>301 Hospital as a current reference point.</h2>
+          <p class="sub">At this stage, 301 Hospital is one of the key hospital references for planned patient coordination. It is widely known as the Chinese PLA General Hospital in Beijing.</p>
+        </div>
+
+        <div class="hospital-panel">
+          <div>
+            <h3>About 301 Hospital</h3>
+            <p>301 Hospital is formally known as Chinese PLA General Hospital. According to its official overview, it was founded in 1953 and is located at 28 Fuxing Road, Haidian District, Beijing.</p>
+            <ul class="hospital-facts">
+              <li>A large modern comprehensive hospital covering medical care, teaching, research, prevention, rehabilitation and medical rescue.</li>
+              <li>Also connected with Chinese PLA Medical School after its 2018 reorganization.</li>
+              <li>The official overview lists 21 clinical medicine departments and several national clinical research platforms.</li>
+            </ul>
+            <p>For suitable cases, brücke can help patients organize records, clarify the relevant department, prepare communication materials and plan the visit route. Hospital access and appointment arrangements depend on case details, department availability and hospital requirements.</p>
+            <p class="sub">This is a reference point for coordination, not a guarantee of appointment availability, treatment outcome or official hospital endorsement.</p>
+          </div>
+          <img src="resources/hospital_comic.png" alt="Hospital coordination illustration" />
         </div>
 
         <p class="note-card">If the case is urgent or life-threatening, please contact local emergency services first. Brücke supports coordination and communication for planned consultation or hospital visit pathways.</p>

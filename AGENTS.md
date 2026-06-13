@@ -397,6 +397,17 @@ Hero 右侧两个业务卡片按钮使用品牌蓝色按钮样式，不要使用
 
 `companies.html` 与 `patients.html` 的首屏也应采用二级页面统一结构：左侧为 kicker、h1、lead 和 CTA，右侧为对应业务插画。`companies.html` 使用 `resources/consultant_comic.png`，`patients.html` 使用 `resources/medic_travelling_comic.png`。图片保持圆角 `28px`，不要做厚重卡片。首屏字体、容器宽度、导航、footer grid 应与 `index.html`、`resources.html`、`contact.html` 保持一致。
 
+## For Patients 页面当前结构
+
+`patients.html` 的首屏当前方向是保留简洁的 patient landing hero：左侧说明 medical care in China 的组织和协调价值，右侧使用 `resources/medic_travelling_comic.png`。
+
+首屏之后按下面四个内容层级组织，整体保持清爽，避免长篇正文：
+
+- Why Consider China：用简短卡片说明大检查 / 检查项目价格比较、等待时间比较，以及来华就医前需要提前准备访问路径。文案只做比较框架和准备提醒，不承诺费用、速度或医疗结果。
+- Patient Journey / How brücke supports：使用左右并列卡片，把患者步骤和 brücke 服务步骤对应展示。患者步骤包括提交基本医疗信息、分享病历、接收初步医院方向、确认医院或科室选择、准备旅行和预约文件、来中国就医、回国后随访沟通。服务步骤包括 case intake、record organization、translation preparation、hospital communication、appointment coordination、visit preparation、follow-up document support。
+- China Visit Tips：只放轻量提示，例如 mobile payment、SIM / eSIM、visa and itinerary。不要写成完整攻略；实际对接中可以线下提供更详细 patient pack，覆盖从首次联系到离境后随访的步骤。
+- Hospital Reference：当前医院介绍以 301 Hospital / Chinese PLA General Hospital in Beijing 作为 reference point，使用 `resources/hospital_comic.png`。必须说明这是协调参考，不是预约、治疗结果或医院官方背书的保证。
+
 ## Shopify 后续方向
 
 如果将来转换为 Shopify，可以按这些 sections 拆：
